@@ -311,20 +311,20 @@
   const ITEMS = [
     {
       id: 'crab', name: '大闸蟹', fullName: '爆膏大闸蟹', emoji: '🦀',
-      stages: ['完好', '开裂', '爆膏', '扒壳', '拆钳', '捏爆'],
+      stages: ['完好', '开裂', '爆膏', '扒壳', '捏烂', '捏爆'],
       accentA: '#F0733B', accentB: '#D13A19',
       tex: { intact:'crab_intact', burst:'crab_burst', full:'crab_full_roe', wreck:'crab_wreck', roeMask:'crab_roe_mask', peelMask:'crab_peel_mask', detachMask:'crab_detach_mask', partLeft:'claw_left', partRight:'claw_right', extraParts:['legs_left','legs_right'] },
-      meta: META.crab, snapRadius: 0.16, hasDetach: true,
+      meta: META.crab, snapRadius: 0.14, hasDetach: true,
       dropColors: ['rgba(255,152,18,0.92)','rgba(255,204,54,0.88)','rgba(222,82,12,0.86)'],
       oilTint: [0.72,0.51,0.28], oilAdd: [0.24,0.11,0.01], oilSheen: [0.98,0.82,0.48],
       stiffness: 195, damping: 11.2, chipRim: 'rgba(72,22,6,0.35)', pitch: 0.96, squishSound: 'slime'
     },
     {
       id: 'ms', name: '草莓棒', fullName: '草莓牛乳脆棒', emoji: '🍓',
-      stages: ['完好', '开裂', '爆浆', '扒壳', '掰棒', '捏爆'],
+      stages: ['完好', '开裂', '爆浆', '扒壳', '压爆', '捏爆'],
       accentA: '#EE4E72', accentB: '#B81B43',
-      tex: { intact:'ms_intact', burst:'ms_burst', full:'ms_full_roe', wreck:'ms_wreck', roeMask:'ms_roe_mask', peelMask:'ms_peel_mask', detachMask:'ms_detach_mask', partLeft:'ms_stick_left', partRight:'ms_stick_right', extraParts:['ms_crumb_piece'] },
-      meta: META.ms, snapRadius: 0.17, hasDetach: true,
+      tex: { intact:'ms_intact', burst:'ms_burst', full:'ms_full_roe', wreck:'ms_wreck', roeMask:'ms_roe_mask', peelMask:'ms_peel_mask', detachMask:'empty_detach_mask' },
+      hasDetach: false,
       dropColors: ['rgba(204,24,62,0.90)','rgba(248,108,136,0.86)','rgba(255,244,240,0.90)'],
       oilTint: [0.76,0.42,0.46], oilAdd: [0.22,0.03,0.06], oilSheen: [1.0,0.78,0.84],
       stiffness: 182, damping: 10.2, chipRim: 'rgba(130,30,52,0.32)', pitch: 1.12, squishSound: 'squish'
@@ -596,12 +596,12 @@
       vec3 dMask   = texture2D(uDetachMask, vUv).rgb;
       float bodyKeep = 1.0 - max(dMask.r * uLeftGone, dMask.g * uRightGone);
       float bodyAlpha = intactS.a * bodyKeep;
-      float alpha = mix(bodyAlpha, wreckS.a, uWreckBlend);
+      float alpha = bodyAlpha;
       if (alpha < 0.015) discard;
       if (uIsShadow > 0.5) {
         // uIsShadow == 1.0: wide soft cast shadow | uIsShadow == 2.0: tight dark contact AO
         float isAO = step(1.5, uIsShadow);
-        float shAlpha = mix(0.24, 0.34, isAO) * mix(1.0, 0.58, uWreckBlend);
+        float shAlpha = mix(0.24, 0.34, isAO);
         gl_FragColor = vec4(0.11, 0.04, 0.01, alpha * shAlpha);
         return;
       }
@@ -609,25 +609,29 @@
       float reveal = dmg.r, dent = dmg.g, peel = dmg.b;
       float roeHere = texture2D(uRoeMask, vUv).r;
       float peelZone = texture2D(uPeelMask, vUv).r;
-      float exposed = max(max(roeHere*smoothstep(0.08,0.45,reveal), peelZone*smoothstep(0.12,0.58,peel)), uWreckBlend);
+      float exposed = max(roeHere*smoothstep(0.08,0.45,reveal), peelZone*smoothstep(0.14,0.62,peel));
       vec2 tVec = vUv - uPointerUv; float tD = length(tVec) + 0.001;
       float tPush = uPressStrength * 0.012 * exp(-tD*tD*42.0);
-      float quiver = (0.0018 + 0.0024*clamp(uMash + uWreckBlend, 0.0, 1.0)) * exposed;
+      float quiver = (0.0014 + 0.0020*clamp(uMash, 0.0, 1.0)) * exposed;
       vec2 sUv = clamp(vUv - ((tVec/tD)*tPush*exposed + vec2(sin(vUv.y*28.0+uTime*2.0), cos(vUv.x*26.0-uTime*1.7))*quiver), 0.0, 1.0);
       vec3 burstRgb = texture2D(uBurst, sUv).rgb;
       vec3 fullRgb  = texture2D(uFullRoe, sUv).rgb;
       vec3 wreckRgb = texture2D(uWreck, sUv).rgb;
-      float fineN = fbm(vUv*20.0 + vec2(1.4, 2.7));
-      float th = 1.0 - smoothstep(0.02, 0.94, reveal*1.22);
-      float cBlend = smoothstep(th-0.16, th+0.06, roeHere*0.74 + fineN*0.26)*smoothstep(0.01, 0.14, reveal);
-      float cEdge = smoothstep(0.16, 0.50, roeHere)*(1.0 - smoothstep(0.50, 0.86, roeHere));
-      vec3 col = mix(intactS.rgb, burstRgb, cBlend)*(1.0 - cEdge*smoothstep(0.05,0.36,reveal)*(1.0-cBlend)*0.42);
-      float pSig = peel*1.32 + (fineN-0.5)*0.30;
-      float pBlend = smoothstep(0.24, 0.48, pSig)*peelZone;
-      float pRim = smoothstep(0.18, 0.28, pSig)*(1.0 - smoothstep(0.28, 0.42, pSig))*peelZone;
-      col = mix(col, fullRgb, pBlend)*(1.0 - pRim*0.30);
-      if (uWreckBlend > 0.001) col = mix(col, wreckRgb, smoothstep(0.0, 1.0, uWreckBlend));
-      float wet = clamp(exposed + uWreckBlend*0.85, 0.0, 1.0);
+      float fineN = fbm(vUv*14.0 + vec2(1.4, 2.7)) * 0.68 + vnoise(vUv*34.0 + vec2(5.1, -3.2)) * 0.32;
+      // Stage 1-2: crisp jagged organic cracks strictly where player tapped/dragged (no circular ring!)
+      float crackSig = reveal * 1.18 + (fineN - 0.50) * 0.86;
+      float cBlend = smoothstep(0.24, 0.44, crackSig) * max(roeHere * 0.88, 0.42);
+      float cRim = smoothstep(0.18, 0.28, crackSig) * (1.0 - smoothstep(0.28, 0.42, crackSig));
+      vec3 col = mix(intactS.rgb, burstRgb, clamp(cBlend, 0.0, 1.0)) * (1.0 - cRim * 0.18);
+      // Stage 3-5: deeper peeling into richer real interior (strictly local & jagged!)
+      float pSig = peel * 1.16 + (fineN - 0.50) * 0.80;
+      float pBlend = smoothstep(0.30, 0.56, pSig) * peelZone;
+      float pRim = smoothstep(0.22, 0.34, pSig) * (1.0 - smoothstep(0.34, 0.50, pSig)) * peelZone;
+      col = mix(col, fullRgb, pBlend) * (1.0 - pRim * 0.14);
+      // Subtle deeper smash richness ONLY inside heavily peeled core (never melting whole object!)
+      float deepCore = smoothstep(0.66, 0.96, pSig) * peelZone * clamp(uWreckBlend, 0.0, 0.34);
+      col = mix(col, wreckRgb, deepCore);
+      float wet = clamp(exposed, 0.0, 1.0);
       float eps = 0.012;
       float hR = texture2D(uDamage, vUv+vec2(eps,0)).g, hL = texture2D(uDamage, vUv-vec2(eps,0)).g;
       float hD = texture2D(uDamage, vUv+vec2(0,eps)).g, hU = texture2D(uDamage, vUv-vec2(0,eps)).g;
@@ -782,11 +786,20 @@
 
   function paintDamage(u, v, radUv, rA, gA, bA) {
     const cx=u*DMG_SZ, cy=v*DMG_SZ, rx=radUv*DMG_SZ;
-    dmgCtx.save(); dmgCtx.globalCompositeOperation='lighter';
-    const gr=dmgCtx.createRadialGradient(cx,cy,rx*0.08,cx,cy,rx);
     const r=Math.min(255,Math.round(rA*255)), g=Math.min(255,Math.round(gA*255)), b=Math.min(255,Math.round(bA*255));
-    gr.addColorStop(0,`rgb(${r},${g},${b})`); gr.addColorStop(0.55,`rgb(${r>>1},${g>>1},${b>>1})`); gr.addColorStop(1,'rgb(0,0,0)');
-    dmgCtx.fillStyle=gr; dmgCtx.beginPath(); dmgCtx.arc(cx,cy,rx,0,Math.PI*2); dmgCtx.fill(); dmgCtx.restore(); dmgDirty=true;
+    dmgCtx.save(); dmgCtx.globalCompositeOperation='lighter';
+    for (let k=0; k<3; k++) {
+      const ox = (Math.random()-0.5)*rx*0.52, oy = (Math.random()-0.5)*rx*0.52;
+      const sx = 0.65 + Math.random()*0.65, sy = 0.45 + Math.random()*0.60;
+      const ang = Math.random()*Math.PI;
+      dmgCtx.save(); dmgCtx.translate(cx+ox, cy+oy); dmgCtx.rotate(ang); dmgCtx.scale(sx, sy);
+      const rr = rx * (0.62 + Math.random()*0.44);
+      const gr = dmgCtx.createRadialGradient(0,0,rr*0.06,0,0,rr);
+      gr.addColorStop(0,`rgb(${r},${g},${b})`); gr.addColorStop(0.5,`rgb(${r>>1},${g>>1},${b>>1})`); gr.addColorStop(1,'rgb(0,0,0)');
+      dmgCtx.fillStyle=gr; dmgCtx.beginPath(); dmgCtx.arc(0,0,rr,0,Math.PI*2); dmgCtx.fill();
+      dmgCtx.restore();
+    }
+    dmgCtx.restore(); dmgDirty=true;
   }
   function paintOil(sx, sy, radPx=46, str=0.14) {
     const cx=(sx/cw)*OIL_SZ, cy=(sy/ch)*OIL_SZ, r=(radPx/cw)*OIL_SZ;
@@ -889,47 +902,37 @@
     if (wrecked) return;
     wrecked = true; progress = 100;
     const b = box();
-    if (item.hasDetach) {
-      if (!leftOff) detachSide('left');
-      if (!rightOff) detachSide('right');
-      if (item.id === 'crab') {
-        spawnPart('legs_left', item.meta.legs_left, -5.2, 2.0, -0.09);
-        spawnPart('legs_right', item.meta.legs_right, 5.2, 2.0, 0.09);
-      } else {
-        spawnPart('ms_crumb_piece', item.meta.crumb, (Math.random()-0.5)*3.2, 4.8, 0.14);
-      }
-    }
-    paintOil(b.cx, b.cy+14, b.size*0.44, 0.34);
-    paintOil(b.cx-46, b.cy+36, b.size*0.28, 0.22);
-    paintOil(b.cx+48, b.cy+32, b.size*0.26, 0.22);
-    spawnSlivers(0.5, 0.5, b.cx, b.cy, 12, 1.5);
-    spawnBeads(b.cx, b.cy, 24, 1.45);
+    paintOil(b.cx, b.cy+14, b.size*0.42, 0.30);
+    paintOil(b.cx-42, b.cy+32, b.size*0.24, 0.20);
+    paintOil(b.cx+44, b.cy+30, b.size*0.24, 0.20);
+    spawnSlivers(0.5, 0.5, b.cx, b.cy, 10, 1.4);
+    spawnBeads(b.cx, b.cy, 20, 1.35);
     audio.playShatter(item.pitch, TEMP_MAP[temp].pitchMul);
     setTimeout(() => audio.playSquish(item.squishSound, item.pitch), 120);
-    vibrate([38,18,38,18,70]); shakeMag = 16;
+    vibrate([38,18,38,18,70]); shakeMag = 14;
     showGesture('🎉 彻底捏爆啦！继续揉搓或点「下一款」');
     if (!countedThisRound) { countedThisRound = true; stats[item.id] = (stats[item.id]||0) + 1; saveStats(); }
     updateUI();
   }
 
   function advanceProgress(rawAmt, u, v, sx, sy, silent=false) {
-    if (wrecked) { paintOil(sx, sy, 38, 0.09); return; }
+    if (wrecked) { paintDamage(u, v, 0.16, 0.25, 0.55, 0.22); paintOil(sx, sy, 36, 0.08); return; }
     const amt = rawAmt * TEMP_MAP[temp].paceMul;
     const prev = curStage;
     progress = Math.min(100, progress + amt);
     const b = box();
 
-    if (progress <= 58) {
-      paintDamage(u, v, 0.17, 0.26, 0.55, 0.0);
+    // Paint cracks & peels strictly where the finger touches!
+    if (progress <= 50) {
+      paintDamage(u, v, 0.15, 0.30, 0.60, 0.0);
     } else if (progress <= 80) {
-      paintDamage(0.5, 0.5, 0.52, 0.72, 0.25, 0.0);
-      paintDamage(u, v, 0.22, 0.32, 0.45, 0.34);
-      squashLevel = Math.min(0.22, squashLevel + amt * 0.004);
-      paintOil(b.cx+(sx-b.cx)*0.4, b.cy+20, b.size*0.22, 0.13);
+      paintDamage(u, v, 0.18, 0.42, 0.55, 0.36);
+      squashLevel = Math.min(0.16, squashLevel + amt * 0.0028);
+      paintOil(b.cx+(sx-b.cx)*0.4, b.cy+20, b.size*0.20, 0.11);
     } else {
-      paintDamage(u, v, 0.26, 0.42, 0.45, 0.46);
-      squashLevel = Math.min(0.26, squashLevel + amt * 0.005);
-      paintOil(sx, sy+12, b.size*0.24, 0.15);
+      paintDamage(u, v, 0.21, 0.50, 0.50, 0.48);
+      squashLevel = Math.min(0.20, squashLevel + amt * 0.0032);
+      paintOil(sx, sy+12, b.size*0.22, 0.13);
     }
 
     const next = stageFromP(progress);
@@ -937,16 +940,14 @@
       curStage = next;
       if (next === 2) {
         audio.playShatter(item.pitch, TEMP_MAP[temp].pitchMul);
-        paintDamage(0.5, 0.5, 0.55, 0.88, 0.35, 0.0);
-        paintOil(b.cx, b.cy+24, b.size*0.28, 0.20);
-        showGesture(`💥 ${item.stages[2]}啦！继续狠狠捏～`);
+        paintOil(b.cx, b.cy+24, b.size*0.24, 0.16);
+        showGesture(`💥 ${item.stages[2]}啦！继续哪里想捏点哪里`);
       } else if (next === 3) {
         audio.playPop(item.pitch);
-        showGesture(`✨ 外壳正在大片剥落！`);
+        showGesture(`✨ 外壳正在剥落！`);
       } else if (next === 4) {
         audio.playPop(item.pitch * 1.12);
-        paintDamage(0.5, 0.50, 0.46, 0.8, 0.3, 0.92);
-        showGesture(item.hasDetach ? '🤏 虚线环处可亲手掰下来！' : '🔥 快捏塌啦！继续压爆它～');
+        showGesture('🔥 快捏透啦！继续压爆它～');
       }
     }
     if (progress >= 100) triggerFinaleNoPopup();
@@ -1046,13 +1047,10 @@
     if (!isOnItem(p.x, p.y)) return;
     const uv = screenToUv(p.x, p.y); grabU=ptrUvX=uv.u; grabV=ptrUvY=uv.v; livePress=1.0;
 
-    if (item.hasDetach && curStage >= 2 && !wrecked) {
-      if (!leftOff && Math.hypot(uv.u-item.meta.claw_left.cx, uv.v-item.meta.claw_left.cy) < item.snapRadius) { detachSide('left'); return; }
-      if (!rightOff && Math.hypot(uv.u-item.meta.claw_right.cx, uv.v-item.meta.claw_right.cy) < item.snapRadius) { detachSide('right'); return; }
-    }
     pokeMesh(uv.u, uv.v, 0.32, 0.30, 0.02);
     if (wrecked) {
       audio.playSquish(item.squishSound, item.pitch); vibrate(14);
+      paintDamage(uv.u, uv.v, 0.16, 0.25, 0.55, 0.22);
       spawnBeads(p.x, p.y, 7, 1.05); paintOil(p.x, p.y, 38, 0.10);
       showGesture('滋滋～无限搓揉中');
       return;
@@ -1102,9 +1100,9 @@
     const uv=screenToUv(p.x,p.y); ptrUvX=uv.u; ptrUvY=uv.v; const b=box();
     if (mode === 'grab') {
       pullMesh(grabU, grabV, dx/b.size, dy/b.size, 0.34, 0.05);
-      if (item.hasDetach && curStage >= 2 && !wrecked && dragTotal > 32) {
-        if (!leftOff && Math.hypot(grabU-item.meta.claw_left.cx, grabV-item.meta.claw_left.cy) < item.snapRadius+0.04) { detachSide('left'); return; }
-        if (!rightOff && Math.hypot(grabU-item.meta.claw_right.cx, grabV-item.meta.claw_right.cy) < item.snapRadius+0.04) { detachSide('right'); return; }
+      if (item.hasDetach && curStage >= 2 && !wrecked && dragTotal > 48) {
+        if (!leftOff && Math.hypot(grabU-item.meta.claw_left.cx, grabV-item.meta.claw_left.cy) < item.snapRadius) { detachSide('left'); return; }
+        if (!rightOff && Math.hypot(grabU-item.meta.claw_right.cx, grabV-item.meta.claw_right.cy) < item.snapRadius) { detachSide('right'); return; }
       }
       if (dragTotal > 28 && Math.hypot(p.x-lastTearPx,p.y-lastTearPy)>28 && squishCd<=0) {
         squishCd=0.16; lastTearPx=p.x; lastTearPy=p.y;
@@ -1172,8 +1170,8 @@
         advanceProgress(2.8, uv.u, uv.v, curPx, curPy);
       }
     }
-    const targetWreck = wrecked ? 1.0 : Math.max(0, Math.min(1, (progress - 62) / 38));
-    if (wreckBlend < targetWreck) wreckBlend = Math.min(targetWreck, wreckBlend + dt * 2.4);
+    const targetWreck = wrecked ? 0.36 : Math.max(0, Math.min(0.32, (progress - 75) / 80));
+    if (wreckBlend < targetWreck) wreckBlend = Math.min(targetWreck, wreckBlend + dt * 1.4);
     entryVel += ((1 - entryScale) * 220 - entryVel * 13) * dt; entryScale += entryVel * dt;
 
     const tp = TEMP_MAP[temp];
@@ -1247,17 +1245,6 @@
 
     fxCtx.clearRect(0, 0, cw, ch);
     const b = box();
-    if (item.hasDetach && curStage >= 2 && !wrecked) {
-      const pulse = 0.55 + Math.sin(now*0.007)*0.45;
-      const drawRing = (rx, ry) => {
-        fxCtx.save(); fxCtx.lineWidth=4.6; fxCtx.setLineDash([6,5]); fxCtx.strokeStyle=`rgba(34,14,8,${0.28+pulse*0.22})`;
-        fxCtx.beginPath(); fxCtx.arc(rx,ry,24+pulse*5,0,Math.PI*2); fxCtx.stroke();
-        fxCtx.lineWidth=2.6; fxCtx.strokeStyle=item.id==='ms'?`rgba(238,62,102,${0.72+pulse*0.28})`:`rgba(255,224,118,${0.62+pulse*0.36})`;
-        fxCtx.beginPath(); fxCtx.arc(rx,ry,24+pulse*5,0,Math.PI*2); fxCtx.stroke(); fxCtx.restore();
-      };
-      if (!leftOff)  drawRing(b.x0+item.meta.claw_left.cx*b.size,  b.y0+item.meta.claw_left.cy*b.size);
-      if (!rightOff) drawRing(b.x0+item.meta.claw_right.cx*b.size, b.y0+item.meta.claw_right.cy*b.size);
-    }
     for (const sc of settledShards) {
       fxCtx.save(); fxCtx.translate(sc.x,sc.y); fxCtx.rotate(sc.rot);
       fxCtx.shadowColor='rgba(28,12,4,0.34)'; fxCtx.shadowBlur=4; fxCtx.shadowOffsetY=2;
