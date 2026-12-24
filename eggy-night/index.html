@@ -3,570 +3,347 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-<title>惊魂夜：关灯别回头 · 蛋仔互动影游</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👻</text></svg>" />
-<meta name="description" content="蛋仔百万筑梦计划·赛道一互动影游：《惊魂夜：关灯别回头》。门缝透出诡异微光，3秒内选择锁门、屏息或闪光反击，解锁6间密室与10种反转结局图鉴！" />
+<title>蛋仔古堡捉迷藏 · 欢乐完整版</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎉</text></svg>" />
+<meta name="description" content="蛋仔百万筑梦计划·赛道一欢乐互动影游完整版：不吓人超解压！12间奇趣派对门、连击礼花爆分、12种搞笑蛋仔图鉴，手机微信全音效适配。" />
 <style>
   :root {
-    --bg: #081217;
-    --teal: #173038;
-    --gold: #F6C56B;
-    --amber: #FF9436;
-    --crimson: #E63956;
-    --mint: #53E3B6;
-    --glass: rgba(10, 22, 28, 0.78);
-    --glass-line: rgba(246, 197, 107, 0.28);
-    --ink: #FFF7E8;
-    --ink-soft: rgba(255, 244, 224, 0.72);
-    --shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+    --gold: #FFD25A;
+    --orange: #FF8C3B;
+    --pink: #FF5D8F;
+    --mint: #38E4B0;
+    --sky: #55C6FF;
+    --glass: rgba(255, 250, 240, 0.90);
+    --ink: #2A1B12;
+    --ink-soft: #705240;
+    --shadow: 0 12px 30px rgba(42, 22, 8, 0.28);
   }
-
-  * {
-    box-sizing: border-box;
-    -webkit-tap-highlight-color: transparent;
-    user-select: none;
-    -webkit-user-select: none;
-  }
-
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
   html, body {
-    margin: 0; padding: 0;
-    width: 100%; height: 100%;
-    overflow: hidden;
-    background: #04090C;
-    color: var(--ink);
+    margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
+    background: #1B120C; color: var(--ink);
     font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
   }
-
   .stage {
-    width: 100%; height: 100%;
-    display: flex; align-items: center; justify-content: center;
-    background: radial-gradient(circle at 50% 25%, #122933 0%, #03070A 100%);
+    width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(circle at 50% 20%, #4E3422 0%, #1C120B 100%);
   }
-
   .phone {
-    position: relative;
-    width: 100%; height: 100%;
-    max-width: 430px; max-height: 932px;
-    overflow: hidden;
-    background: var(--bg);
-    box-shadow: 0 32px 96px rgba(0, 0, 0, 0.72);
+    position: relative; width: 100%; height: 100%; max-width: 430px; max-height: 932px;
+    overflow: hidden; background: #2D2016; box-shadow: 0 32px 96px rgba(0,0,0,0.55);
   }
-
   @media (min-width: 500px) {
     .phone {
       height: min(94vh, 860px);
       width: min(94vw, calc(min(94vh, 860px) * 9 / 16 + 14px));
-      border-radius: 38px;
-      border: 6px solid rgba(255, 238, 204, 0.14);
+      border-radius: 38px; border: 6px solid rgba(255,244,224,0.22);
     }
   }
 
-  /* Background Hallway */
-  .bg-wrap {
-    position: absolute; inset: -16px;
-    overflow: hidden; z-index: 1;
-    transition: transform 0.25s ease-out, filter 0.28s ease;
-  }
+  /* Bright Warm Circus Festival Background */
+  .bg-wrap { position: absolute; inset: -12px; z-index: 1; overflow: hidden; }
   .bg-img {
     width: 100%; height: 100%; object-fit: cover;
-    transform: scale(1.04);
-    filter: brightness(0.92) contrast(1.06);
-    animation: bgBreath 6.5s ease-in-out infinite;
+    filter: brightness(1.18) saturate(1.14) contrast(1.02);
   }
-  @keyframes bgBreath {
-    0%, 100% { filter: brightness(0.88) contrast(1.05); }
-    50% { filter: brightness(0.98) contrast(1.08); }
+  .warm-wash {
+    position: absolute; inset: 0; z-index: 2; pointer-events: none;
+    background:
+      radial-gradient(circle at 50% 42%, rgba(255, 224, 146, 0.24) 0%, rgba(255, 168, 92, 0.08) 46%, rgba(44, 24, 14, 0.42) 100%),
+      linear-gradient(180deg, rgba(255, 214, 128, 0.16) 0%, transparent 28%, rgba(48, 26, 14, 0.36) 100%);
   }
-  .phone.lights-out .bg-img {
-    filter: brightness(0.18) contrast(1.35) saturate(0.4);
-    animation: none;
+  .party-glow {
+    position: absolute; left: 50%; top: 43%; width: 58%; height: 40%;
+    transform: translate(-50%, -50%); z-index: 3; pointer-events: none;
+    background: radial-gradient(ellipse, var(--door-glow, rgba(255, 210, 90, 0.58)) 0%, transparent 68%);
+    mix-blend-mode: screen; animation: pulseGlow 1.9s ease-in-out infinite;
   }
-  .phone.flash-bang .bg-img {
-    filter: brightness(2.6) contrast(0.75) saturate(0.3);
+  @keyframes pulseGlow {
+    0%, 100% { opacity: 0.45; transform: translate(-50%, -50%) scale(0.95); }
+    50% { opacity: 0.85; transform: translate(-50%, -50%) scale(1.07); }
   }
-  .phone.shaking {
-    animation: camShake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+  .phone.pop-bounce { animation: bounceCam 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
+  @keyframes bounceCam {
+    0%, 100% { transform: scale(1); }
+    35% { transform: scale(1.028); }
   }
-  @keyframes camShake {
-    0%, 100% { transform: translate(0, 0); }
-    15% { transform: translate(-8px, 5px) rotate(-0.8deg); }
-    30% { transform: translate(9px, -6px) rotate(0.9deg); }
-    45% { transform: translate(-7px, -4px) rotate(-0.5deg); }
-    65% { transform: translate(6px, 5px) rotate(0.4deg); }
-    85% { transform: translate(-3px, -2px); }
-  }
-
-  /* Crack Glow under the door */
-  .crack-glow {
-    position: absolute;
-    left: 50%; top: 44%;
-    width: 44%; height: 34%;
-    transform: translate(-50%, -50%);
-    pointer-events: none; z-index: 2;
-    background: radial-gradient(ellipse at 50% 62%, var(--clue-color, rgba(83,227,182,0.55)) 0%, transparent 66%);
-    opacity: 0.42;
-    mix-blend-mode: screen;
-    animation: glowPulse 1.8s ease-in-out infinite;
-  }
-  @keyframes glowPulse {
-    0%, 100% { opacity: 0.28; transform: translate(-50%, -50%) scale(0.94); }
-    50% { opacity: 0.62; transform: translate(-50%, -50%) scale(1.06); }
+  .phone.wobble { animation: wobbleCam 0.38s ease; }
+  @keyframes wobbleCam {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-7px) rotate(-0.8deg); }
+    45% { transform: translateX(7px) rotate(0.8deg); }
+    70% { transform: translateX(-4px); }
   }
 
-  /* Dynamic Flashlight Vignette */
-  .vignette {
-    position: absolute; inset: 0; z-index: 3; pointer-events: none;
-    background: radial-gradient(circle 190px at var(--fx, 50%) var(--fy, 47%), rgba(255, 240, 198, 0.12) 0%, rgba(4, 10, 14, 0.46) 56%, rgba(2, 6, 8, 0.88) 100%);
-    transition: opacity 0.22s ease;
-  }
-  .phone.lights-out .vignette {
-    background: radial-gradient(circle 95px at var(--fx, 50%) var(--fy, 47%), rgba(255, 240, 198, 0.08) 0%, rgba(1, 3, 4, 0.96) 100%);
-  }
+  canvas#fxCanvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 8; pointer-events: none; }
 
-  /* Dust Canvas */
-  canvas#fxCanvas {
-    position: absolute; inset: 0; width: 100%; height: 100%;
-    z-index: 4; pointer-events: none;
-  }
-
-  /* White Flash Overlay */
-  .flash-layer {
-    position: absolute; inset: 0; z-index: 35; pointer-events: none;
-    background: #FFFDF6; opacity: 0;
-    transition: opacity 0.35s ease-out;
-  }
-  .flash-layer.pop { opacity: 0.92; transition: none; }
-
-  /* Heartbeat Danger Rim */
-  .danger-rim {
-    position: absolute; inset: 0; z-index: 5; pointer-events: none;
-    box-shadow: inset 0 0 85px rgba(230, 57, 86, 0);
-    transition: box-shadow 0.18s ease;
-  }
-  .danger-rim.hot {
-    box-shadow: inset 0 0 92px rgba(230, 57, 86, 0.56);
-    animation: rimBeat 0.72s ease-in-out infinite;
-  }
-  @keyframes rimBeat {
-    0%, 100% { opacity: 0.45; }
-    35% { opacity: 1; }
-  }
-
-  /* Center Portrait Stage (Doorway Reveal / Peephole) */
+  /* Center Fun Eggy Stage */
   .door-stage {
-    position: absolute;
-    left: 50%; top: 44%;
-    width: min(64%, 250px);
-    aspect-ratio: 1 / 1;
-    transform: translate(-50%, -50%);
-    z-index: 6;
+    position: absolute; left: 50%; top: 44.5%;
+    width: min(64%, 252px); aspect-ratio: 1 / 1;
+    transform: translate(-50%, -50%); z-index: 5;
     display: flex; align-items: center; justify-content: center;
-    pointer-events: auto;
     cursor: pointer;
   }
-  .peep-frame {
-    position: relative;
-    width: 100%; height: 100%;
-    border-radius: 28px;
-    overflow: hidden;
-    border: 2px solid rgba(246, 197, 107, 0.42);
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), 0 0 28px var(--clue-color, rgba(83,227,182,0.22));
-    background: rgba(6, 16, 20, 0.72);
-    opacity: 0; transform: scale(0.72) translateY(16px);
-    transition: opacity 0.28s ease, transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  .char-card {
+    position: relative; width: 100%; height: 100%; border-radius: 30px; overflow: hidden;
+    border: 3px solid rgba(255, 250, 232, 0.92);
+    background: #FFF7E8;
+    box-shadow: 0 20px 48px rgba(38, 18, 6, 0.42), 0 0 32px var(--door-glow, rgba(255,210,90,0.45));
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+    animation: floatBob 2.6s ease-in-out infinite;
   }
-  .peep-frame.show {
-    opacity: 1; transform: scale(1) translateY(0);
+  @keyframes floatBob {
+    0%, 100% { transform: translateY(0) rotate(-0.6deg); }
+    50% { transform: translateY(-7px) rotate(0.6deg); }
   }
-  .peep-frame.peeking {
-    opacity: 0.62; transform: scale(0.84) translateY(4px);
-    filter: blur(2px) brightness(0.76);
-    border-color: transparent; box-shadow: none; background: transparent;
-    -webkit-mask-image: radial-gradient(ellipse 46% 48% at 50% 50%, #000 45%, transparent 98%);
-    mask-image: radial-gradient(ellipse 46% 48% at 50% 50%, #000 45%, transparent 98%);
-  }
-  .peep-frame img {
-    width: 100%; height: 100%; object-fit: cover; display: block;
-  }
-  .peep-tag {
+  .char-card.hidden-peek img { filter: brightness(0.92) contrast(1.02) saturate(1.1); }
+  .char-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .char-pill {
     position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%);
-    background: rgba(6, 14, 18, 0.86);
-    border: 1px solid rgba(246, 197, 107, 0.48);
-    color: var(--gold);
-    font-size: 11px; font-weight: 800;
-    padding: 3px 10px; border-radius: 999px;
-    white-space: nowrap;
-    backdrop-filter: blur(6px);
+    background: rgba(255, 252, 244, 0.94); color: var(--ink);
+    border: 1.5px solid rgba(255, 168, 68, 0.65);
+    font-size: 11.5px; font-weight: 900; padding: 3px 11px; border-radius: 999px;
+    white-space: nowrap; box-shadow: 0 4px 12px rgba(0,0,0,0.18);
   }
-  .knock-badge {
-    position: absolute; top: 50%; left: 50%;
-    transform: translate(-50%, -50%) scale(0.7);
-    background: rgba(12, 24, 30, 0.86);
-    border: 1.5px solid rgba(246, 197, 107, 0.68);
-    color: #FFF6DD;
-    font-size: 17px; font-weight: 900; letter-spacing: 2px;
-    padding: 10px 18px; border-radius: 999px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.55);
-    opacity: 0; pointer-events: none; white-space: nowrap;
-    transition: opacity 0.16s ease, transform 0.16s ease;
+
+  .combo-float {
+    position: absolute; left: 50%; top: 29%; transform: translate(-50%, 0) scale(0.7);
+    z-index: 15; pointer-events: none; opacity: 0;
+    background: linear-gradient(135deg, #FFE16B, #FF8C3B);
+    color: #261202; font-size: 15px; font-weight: 900;
+    padding: 5px 15px; border-radius: 999px;
+    box-shadow: 0 8px 24px rgba(255, 140, 59, 0.45);
+    transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1); white-space: nowrap;
   }
-  .knock-badge.show { opacity: 1; transform: translate(-50%, -50%) scale(1.06); }
+  .combo-float.show { opacity: 1; transform: translate(-50%, -10px) scale(1.05); }
 
   /* UI Overlay */
   .ui {
-    position: relative; z-index: 12;
-    width: 100%; height: 100%;
+    position: relative; z-index: 10; width: 100%; height: 100%;
     display: flex; flex-direction: column; justify-content: space-between;
     pointer-events: none;
     padding: max(12px, env(safe-area-inset-top)) 12px max(14px, env(safe-area-inset-bottom));
   }
-
   .top-col { display: flex; flex-direction: column; gap: 7px; }
-  .top-row {
-    display: flex; align-items: center; justify-content: space-between; gap: 6px;
-    pointer-events: auto;
-  }
+  .top-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; pointer-events: auto; }
   .brand-pill {
     display: inline-flex; align-items: center; gap: 6px;
-    background: var(--glass); border: 1px solid var(--glass-line);
+    background: var(--glass); border: 1.5px solid rgba(255,255,255,0.88);
     border-radius: 999px; padding: 5px 11px 5px 9px;
-    backdrop-filter: blur(12px); box-shadow: var(--shadow);
+    box-shadow: var(--shadow); backdrop-filter: blur(10px);
   }
-  .brand-pill .t { font-size: 13px; font-weight: 900; color: var(--ink); letter-spacing: 0.3px; }
+  .brand-pill .t { font-size: 13px; font-weight: 900; color: var(--ink); }
   .brand-pill .tag {
-    font-size: 10px; font-weight: 900; color: #161006;
-    background: linear-gradient(135deg, #FFE08E, #F3A83B);
+    font-size: 10px; font-weight: 900; color: #FFF;
+    background: linear-gradient(135deg, #FF7096, #FF9E3D);
     padding: 1.5px 6px; border-radius: 999px;
   }
-
   .hud-btns { display: flex; gap: 5px; }
   .h-btn {
-    height: 31px; min-width: 31px; padding: 0 9px;
-    border-radius: 999px; border: 1px solid var(--glass-line);
-    background: var(--glass); color: var(--ink);
-    font-size: 11px; font-weight: 800;
+    height: 31px; min-width: 31px; padding: 0 9px; border-radius: 999px;
+    border: 1.5px solid rgba(255,255,255,0.88); background: var(--glass);
+    color: var(--ink); font-size: 11px; font-weight: 800;
     display: inline-flex; align-items: center; justify-content: center; gap: 3px;
-    cursor: pointer; backdrop-filter: blur(10px);
-    transition: transform 0.1s ease;
+    cursor: pointer; box-shadow: var(--shadow);
   }
-  .h-btn:active { transform: scale(0.92); }
   .h-btn.off { opacity: 0.45; }
 
-  /* Room Progress + BPM Bar */
-  .status-bar {
+  .score-bar {
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    background: rgba(6, 15, 20, 0.74);
-    border: 1px solid rgba(255, 240, 204, 0.16);
-    border-radius: 14px; padding: 7px 11px;
-    backdrop-filter: blur(10px);
+    background: var(--glass); border: 1.5px solid rgba(255,255,255,0.82);
+    border-radius: 14px; padding: 7px 11px; box-shadow: var(--shadow);
+    font-size: 11.5px; font-weight: 900;
   }
-  .room-dots { display: flex; gap: 5px; align-items: center; }
-  .r-dot {
-    width: 18px; height: 6px; border-radius: 999px;
-    background: rgba(255, 244, 224, 0.18);
-    transition: all 0.22s ease;
-  }
-  .r-dot.done { background: var(--mint); }
-  .r-dot.cur { width: 28px; background: linear-gradient(90deg, var(--gold), var(--amber)); box-shadow: 0 0 10px rgba(246,197,107,0.5); }
+  .score-val { color: #D94E1F; font-variant-numeric: tabular-nums; }
+  .stage-val { color: #2B7A5E; font-variant-numeric: tabular-nums; }
+  .combo-val { color: #E84874; font-variant-numeric: tabular-nums; }
 
-  .bpm-pill {
-    display: inline-flex; align-items: center; gap: 4px;
-    font-size: 11px; font-weight: 900; font-variant-numeric: tabular-nums;
-    color: var(--mint);
-  }
-  .bpm-pill.hot { color: #FF788E; }
-  .bpm-heart { display: inline-block; animation: heartBeat 0.9s infinite; }
-  .bpm-pill.hot .bpm-heart { animation-duration: 0.48s; }
-  @keyframes heartBeat {
-    0%, 100% { transform: scale(1); }
-    20% { transform: scale(1.28); }
-    40% { transform: scale(0.96); }
-    60% { transform: scale(1.18); }
-  }
+  .progress-track { width: 100%; height: 6px; border-radius: 999px; background: rgba(255,255,255,0.42); overflow: hidden; }
+  .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #38E4B0, #FFD25A, #FF5D8F); transition: width 0.2s ease; }
 
-  /* Countdown Tension Bar */
-  .timer-track {
-    width: 100%; height: 5px; border-radius: 999px;
-    background: rgba(255, 255, 255, 0.14);
-    overflow: hidden;
-  }
-  .timer-fill {
-    height: 100%; width: 100%; border-radius: 999px;
-    background: linear-gradient(90deg, #53E3B6, #F6C56B 55%, #E63956);
-    transform-origin: left center;
-    transition: transform 0.06s linear;
-  }
-
-  /* Clue Card */
   .clue-box {
-    margin: 2px auto 0;
-    width: 100%; max-width: 390px;
-    background: rgba(6, 15, 20, 0.80);
-    border: 1px solid var(--glass-line);
-    border-radius: 16px;
-    padding: 9px 13px;
-    backdrop-filter: blur(12px);
-    box-shadow: var(--shadow);
+    background: var(--glass); border: 2px solid rgba(255,210,90,0.88);
+    border-radius: 18px; padding: 9px 13px; box-shadow: var(--shadow);
   }
-  .clue-head {
-    display: flex; align-items: center; justify-content: space-between;
-    font-size: 11px; font-weight: 800; color: var(--gold); margin-bottom: 3px;
-  }
-  .clue-text {
-    margin: 0; font-size: 13.5px; font-weight: 800; line-height: 1.42;
-    color: var(--ink);
-  }
+  .clue-head { display: flex; justify-content: space-between; font-size: 11px; font-weight: 900; color: #C95B16; margin-bottom: 2px; }
+  .clue-text { margin: 0; font-size: 13.5px; font-weight: 800; line-height: 1.42; color: var(--ink); }
 
-  /* Bottom Controls */
-  .bottom-col {
-    display: flex; flex-direction: column; gap: 8px;
-    pointer-events: auto;
-    padding-bottom: 2px;
+  /* Bottom Action Deck */
+  .bottom-col { display: flex; flex-direction: column; gap: 8px; pointer-events: auto; }
+  .feedback-chip {
+    text-align: center; align-self: center;
+    background: rgba(42, 24, 12, 0.80); color: #FFF8E6;
+    font-size: 11.5px; font-weight: 800; padding: 5px 14px; border-radius: 999px;
+    backdrop-filter: blur(8px); max-width: 96%;
   }
+  .feedback-chip.good { background: rgba(22, 134, 92, 0.92); }
+  .feedback-chip.funny { background: rgba(214, 72, 108, 0.92); }
 
-  .sub-hint {
-    text-align: center;
-    font-size: 11px; font-weight: 700;
-    color: rgba(255, 238, 202, 0.82);
-    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.88);
-  }
-
-  .actions-grid {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
-  }
+  .actions-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
   .act-btn {
-    border: 1.5px solid rgba(255, 240, 204, 0.25);
-    border-radius: 18px;
-    padding: 12px 6px 10px;
-    background: linear-gradient(180deg, rgba(22, 42, 50, 0.90), rgba(10, 20, 26, 0.94));
-    color: var(--ink);
-    display: flex; flex-direction: column; align-items: center; gap: 3px;
-    cursor: pointer; backdrop-filter: blur(12px);
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
-    transition: transform 0.1s ease, border-color 0.15s ease, filter 0.15s ease;
+    border: 2px solid rgba(255,255,255,0.86); border-radius: 20px; padding: 12px 6px 10px;
+    color: #FFF; display: flex; flex-direction: column; align-items: center; gap: 3px;
+    cursor: pointer; box-shadow: 0 10px 24px rgba(32,16,4,0.34);
+    transition: transform 0.1s ease, filter 0.12s ease;
   }
-  .act-btn:active { transform: scale(0.93); filter: brightness(1.18); }
-  .act-btn .ico { font-size: 22px; line-height: 1; }
-  .act-btn .lbl { font-size: 13px; font-weight: 900; }
-  .act-btn .sub { font-size: 9.5px; color: var(--ink-soft); font-weight: 700; }
+  .act-btn:active { transform: scale(0.92); filter: brightness(1.12); }
+  .act-btn .ico { font-size: 24px; line-height: 1; }
+  .act-btn .lbl { font-size: 13px; font-weight: 900; text-shadow: 0 1px 3px rgba(0,0,0,0.22); }
+  .act-btn .sub { font-size: 10px; font-weight: 700; opacity: 0.92; }
+  .act-btn.gift  { background: linear-gradient(180deg, #FF7CA4, #E63E72); }
+  .act-btn.hide  { background: linear-gradient(180deg, #47E3B6, #19A87E); }
+  .act-btn.flash { background: linear-gradient(180deg, #FFD35C, #F28C22); color: #2B1704; }
 
-  .act-btn.lock {
-    border-color: rgba(230, 57, 86, 0.62);
-    background: linear-gradient(180deg, rgba(168, 34, 58, 0.88), rgba(92, 16, 30, 0.94));
+  .audio-toast {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    z-index: 20; pointer-events: none; opacity: 0;
+    background: rgba(34,18,8,0.84); color: #FFE8A6; font-size: 12px; font-weight: 800;
+    padding: 6px 14px; border-radius: 999px; transition: opacity 0.2s ease;
   }
-  .act-btn.breath {
-    border-color: rgba(83, 227, 182, 0.52);
-    background: linear-gradient(180deg, rgba(22, 92, 82, 0.88), rgba(10, 44, 42, 0.94));
-  }
-  .act-btn.flash {
-    border-color: rgba(246, 197, 107, 0.72);
-    background: linear-gradient(180deg, rgba(196, 128, 28, 0.90), rgba(112, 62, 10, 0.95));
-  }
-  .act-btn:disabled { opacity: 0.42; pointer-events: none; }
+  .audio-toast.show { opacity: 1; }
 
-  /* Outcome Card (In-round instant reveal) */
-  .outcome-wrap {
-    position: absolute; inset: 0; z-index: 25;
-    background: rgba(3, 8, 12, 0.66);
-    backdrop-filter: blur(5px);
-    display: none; align-items: center; justify-content: center;
-    padding: 18px;
+  /* Codex / Final Modal (only opened manually or after completing all 12!) */
+  .modal-bg {
+    position: absolute; inset: 0; z-index: 30;
+    background: rgba(32, 16, 8, 0.56); backdrop-filter: blur(6px);
+    display: none; align-items: center; justify-content: center; padding: 16px;
   }
-  .outcome-wrap.open { display: flex; }
+  .modal-bg.open { display: flex; }
   .card {
-    width: 100%; max-width: 344px;
-    background: linear-gradient(180deg, #13252D 0%, #0A151B 100%);
-    border: 1.5px solid rgba(246, 197, 107, 0.42);
-    border-radius: 26px; padding: 18px 16px 15px;
-    box-shadow: 0 28px 72px rgba(0, 0, 0, 0.72);
+    width: 100%; max-width: 356px; max-height: 82vh; overflow: hidden;
+    background: #FFFBF4; border: 2px solid rgba(255,210,90,0.85);
+    border-radius: 26px; padding: 18px 15px 15px;
+    box-shadow: 0 28px 72px rgba(0,0,0,0.42);
     display: flex; flex-direction: column; gap: 11px;
-    animation: cardPop 0.24s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  @keyframes cardPop {
-    from { opacity: 0; transform: scale(0.88) translateY(14px); }
-    to { opacity: 1; transform: scale(1) translateY(0); }
+  .m-badge {
+    align-self: center; font-size: 11px; font-weight: 900; padding: 3px 11px; border-radius: 999px;
+    background: #FFE8B8; color: #A64B08;
   }
-  .c-badge-row { display: flex; align-items: center; justify-content: center; gap: 6px; }
-  .r-badge {
-    font-size: 11px; font-weight: 900; padding: 3px 10px; border-radius: 999px;
-    background: rgba(83, 227, 182, 0.18); color: var(--mint);
-    border: 1px solid rgba(83, 227, 182, 0.45);
-  }
-  .r-badge.SSR, .r-badge.SSS { background: rgba(246, 197, 107, 0.20); color: #FFE190; border-color: rgba(246, 197, 107, 0.65); }
-  .r-badge.FAIL { background: rgba(230, 57, 86, 0.20); color: #FF8AA0; border-color: rgba(230, 57, 86, 0.55); }
-  .new-tag {
-    font-size: 10px; font-weight: 900; padding: 2px 7px; border-radius: 999px;
-    background: #E63956; color: #FFF;
-  }
-  .c-portrait {
-    width: 112px; height: 112px; margin: 0 auto;
-    border-radius: 22px; object-fit: cover;
-    border: 2px solid rgba(246, 197, 107, 0.52);
-    box-shadow: 0 12px 28px rgba(0,0,0,0.55);
-  }
-  .c-title { margin: 0; text-align: center; font-size: 19px; font-weight: 900; color: #FFF8EA; }
-  .c-desc { margin: 0; text-align: center; font-size: 12.5px; line-height: 1.5; color: var(--ink-soft); }
-
+  .m-title { margin: 0; text-align: center; font-size: 20px; font-weight: 900; color: var(--ink); }
+  .m-desc { margin: -4px 0 0; text-align: center; font-size: 12px; color: var(--ink-soft); line-height: 1.45; }
   .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
-  .s-box {
-    background: rgba(255, 240, 204, 0.08);
-    border: 1px solid rgba(255, 240, 204, 0.14);
-    border-radius: 13px; padding: 8px 4px; text-align: center;
-  }
-  .s-val { font-size: 16px; font-weight: 900; color: var(--gold); font-variant-numeric: tabular-nums; }
-  .s-lbl { font-size: 10px; color: var(--ink-soft); margin-top: 2px; }
+  .s-box { background: #F7EAD8; border-radius: 14px; padding: 9px 4px; text-align: center; }
+  .s-val { font-size: 18px; font-weight: 900; color: #D9541C; font-variant-numeric: tabular-nums; }
+  .s-lbl { font-size: 10px; font-weight: 700; color: var(--ink-soft); }
 
-  .c-btns { display: flex; gap: 7px; }
-  .c-btn {
-    flex: 1; height: 42px; border: none; border-radius: 14px;
-    font-size: 13px; font-weight: 900; cursor: pointer;
-    white-space: nowrap; transition: transform 0.1s ease;
-  }
-  .c-btn:active { transform: scale(0.95); }
-  .c-sec { background: rgba(255, 240, 204, 0.14); color: var(--ink); }
-  .c-pri {
-    flex: 1.3;
-    background: linear-gradient(135deg, #F8CD6E, #E67E22);
-    color: #1A0F04;
-    box-shadow: 0 6px 18px rgba(230, 126, 34, 0.35);
-  }
-
-  /* Codex Modal */
-  .codex-list {
-    max-height: 330px; overflow-y: auto;
-    display: flex; flex-direction: column; gap: 7px;
-    padding-right: 4px;
-    scrollbar-width: thin;
-    scrollbar-color: rgba(246, 197, 107, 0.35) rgba(255, 255, 255, 0.04);
-  }
-  .codex-list::-webkit-scrollbar { width: 5px; }
-  .codex-list::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.04); border-radius: 999px; }
-  .codex-list::-webkit-scrollbar-thumb { background: rgba(246, 197, 107, 0.38); border-radius: 999px; }
+  .codex-list { max-height: 320px; overflow-y: auto; display: flex; flex-direction: column; gap: 7px; padding-right: 3px; }
   .codex-item {
     display: flex; align-items: center; gap: 9px;
-    background: rgba(255, 240, 204, 0.06);
-    border: 1px solid rgba(255, 240, 204, 0.12);
-    border-radius: 14px; padding: 7px 9px;
+    background: #F4E8D8; border-radius: 14px; padding: 7px 9px;
   }
-  .codex-item.got {
-    background: rgba(246, 197, 107, 0.10);
-    border-color: rgba(246, 197, 107, 0.34);
-  }
-  .codex-item img {
-    width: 44px; height: 44px; border-radius: 11px; object-fit: cover; flex-shrink: 0;
-  }
-  .codex-item img.locked { filter: brightness(0.14) contrast(1.4); }
-  .codex-meta { flex: 1; min-width: 0; }
+  .codex-item.got { background: #FFF; border: 1.5px solid rgba(255,158,61,0.45); }
+  .codex-item img { width: 44px; height: 44px; border-radius: 11px; object-fit: cover; flex-shrink: 0; }
+  .codex-item img.lock { filter: brightness(0.18) opacity(0.5); }
   .codex-name { font-size: 12.5px; font-weight: 900; color: var(--ink); }
-  .codex-sub { font-size: 10.5px; color: var(--ink-soft); margin-top: 2px; line-height: 1.3; }
+  .codex-sub { font-size: 10.5px; color: var(--ink-soft); margin-top: 2px; }
+  .m-btns { display: flex; gap: 7px; }
+  .m-btn {
+    flex: 1; height: 42px; border: none; border-radius: 14px; font-size: 13px; font-weight: 900; cursor: pointer;
+  }
+  .m-sec { background: #EFE1D0; color: var(--ink); }
+  .m-pri { flex: 1.3; background: linear-gradient(135deg, #FF9E3D, #FF5D8F); color: #FFF; }
 </style>
 </head>
 <body>
 <div class="stage">
   <div class="phone" id="phone">
-    <div class="bg-wrap"><img class="bg-img" id="bgImg" alt="惊魂古堡走廊" /></div>
-    <div class="crack-glow" id="crackGlow"></div>
-    <div class="vignette" id="vignette"></div>
+    <div class="bg-wrap"><img class="bg-img" id="bgImg" alt="蛋仔欢乐古堡" /></div>
+    <div class="warm-wash"></div>
+    <div class="party-glow" id="partyGlow"></div>
     <canvas id="fxCanvas"></canvas>
-    <div class="danger-rim" id="dangerRim"></div>
-    <div class="flash-layer" id="flashLayer"></div>
 
-    <!-- Center Doorway Peephole -->
-    <div class="door-stage" id="doorStage" title="点击门缝偷看">
-      <div class="peep-frame" id="peepFrame">
-        <img id="peepImg" alt="门外蛋仔" />
-        <div class="peep-tag" id="peepTag">???</div>
+    <div class="door-stage" id="doorStage">
+      <div class="char-card" id="charCard">
+        <img id="charImg" alt="蛋仔角色" />
+        <div class="char-pill" id="charPill">🎪 马戏小丑蛋</div>
       </div>
-      <div class="knock-badge" id="knockBadge">咚！咚！咚！</div>
     </div>
 
-    <!-- HUD -->
+    <div class="combo-float" id="comboFloat">🔥 3 连击！+300</div>
+    <div class="audio-toast" id="audioToast">🔊 已开启欢乐实录音效</div>
+
     <div class="ui">
       <div class="top-col">
         <div class="top-row">
           <div class="brand-pill">
-            <span class="t">惊魂夜：关灯别回头</span>
-            <span class="tag">互动影游</span>
+            <span class="t">蛋仔古堡捉迷藏</span>
+            <span class="tag">欢乐版</span>
           </div>
           <div class="hud-btns">
-            <button class="h-btn" id="btnCodex">📖 <span id="codexCnt">0/10</span></button>
+            <button class="h-btn" id="btnCodex">📖 <span id="codexCnt">0/12</span></button>
             <button class="h-btn" id="btnVibe">📳</button>
             <button class="h-btn" id="btnSound">🔊</button>
           </div>
         </div>
 
-        <div class="status-bar">
-          <div class="room-dots" id="roomDots"></div>
-          <div class="bpm-pill" id="bpmPill"><span class="bpm-heart">♥</span><span id="bpmTxt">88 BPM</span></div>
+        <div class="score-bar">
+          <span class="stage-val" id="stageTxt">第 1 / 12 关</span>
+          <span class="combo-val" id="comboTxt">连击 x0</span>
+          <span class="score-val" id="scoreTxt">0 分</span>
         </div>
-
-        <div class="timer-track"><div class="timer-fill" id="timerFill"></div></div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
 
         <div class="clue-box">
           <div class="clue-head">
-            <span id="doorLabel">第 1 扇门 · 午夜马戏厅</span>
-            <span id="timerTxt">8.0s</span>
+            <span id="roomTitle">1号门 · 欢笑马戏厅</span>
+            <span id="moodTag">😄 零吓人</span>
           </div>
-          <p class="clue-text" id="clueText">门外传来急促的咚咚敲门声，门缝下闪着微弱的紫光…</p>
+          <p class="clue-text" id="clueText">紫金小丑蛋来讨掌声啦！快用闪光灯给它拍张帅照～</p>
         </div>
       </div>
 
       <div class="bottom-col">
-        <div class="sub-hint" id="subHint">👆 拖动画面扫手电 · 点门缝可隐约偷看，3秒内做决定！</div>
+        <div class="feedback-chip" id="feedbackChip">👆 直接点按钮超快连击，零等待一爽到底！</div>
         <div class="actions-grid">
-          <button class="act-btn lock" id="btnLock" data-act="lock">
-            <span class="ico">🔒</span>
-            <span class="lbl">立刻反锁</span>
-            <span class="sub">挡住硬闯</span>
+          <button class="act-btn gift" data-act="gift">
+            <span class="ico">🧁</span>
+            <span class="lbl">投喂蛋糕</span>
+            <span class="sub">交个朋友</span>
           </button>
-          <button class="act-btn breath" id="btnBreath" data-act="breath">
-            <span class="ico">🤫</span>
-            <span class="lbl">关灯屏息</span>
-            <span class="sub">骗过巡查</span>
+          <button class="act-btn hide" data-act="hide">
+            <span class="ico">🎉</span>
+            <span class="lbl">一起躲猫猫</span>
+            <span class="sub">悄悄比耶</span>
           </button>
-          <button class="act-btn flash" id="btnFlash" data-act="flash">
-            <span class="ico">⚡</span>
-            <span class="lbl">闪光反击</span>
-            <span class="sub">震慑伪装</span>
+          <button class="act-btn flash" data-act="flash">
+            <span class="ico">📸</span>
+            <span class="lbl">炫光抓拍</span>
+            <span class="sub">闪亮全场</span>
           </button>
         </div>
       </div>
     </div>
 
-    <!-- Step / Finale Outcome Modal -->
-    <div class="outcome-wrap" id="outcomeModal">
+    <!-- Finale Modal (after completing all 12 stages!) -->
+    <div class="modal-bg" id="finishModal">
       <div class="card">
-        <div class="c-badge-row">
-          <span class="r-badge" id="outBadge">SR · 成功脱险</span>
-          <span class="new-tag" id="outNew" style="display:none;">新结局</span>
+        <span class="m-badge" id="finBadge">🏆 派对捉迷藏大师</span>
+        <h2 class="m-title">12 扇欢乐门全通关！</h2>
+        <p class="m-desc">不吓人、超解压！快截屏发给蛋搭子比比最高分和连击数～</p>
+        <div class="stat-row">
+          <div class="s-box"><div class="s-val" id="finScore">0</div><div class="s-lbl">本局总分</div></div>
+          <div class="s-box"><div class="s-val" id="finMaxCombo">0</div><div class="s-lbl">最高连击</div></div>
+          <div class="s-box"><div class="s-val" id="finCodex">0/12</div><div class="s-lbl">图鉴收集</div></div>
         </div>
-        <img class="c-portrait" id="outImg" alt="结局图鉴" />
-        <h2 class="c-title" id="outTitle">惊险化解！</h2>
-        <p class="c-desc" id="outDesc"></p>
-        <div class="stat-row" id="outStats" style="display:none;">
-          <div class="s-box"><div class="s-val" id="stRank">S</div><div class="s-lbl">生存评级</div></div>
-          <div class="s-box"><div class="s-val" id="stBeat">86%</div><div class="s-lbl">击败全网</div></div>
-          <div class="s-box"><div class="s-val" id="stColl">1/10</div><div class="s-lbl">结局图鉴</div></div>
-        </div>
-        <div class="c-btns">
-          <button class="c-btn c-sec" id="btnOutCodex">📖 图鉴</button>
-          <button class="c-btn c-pri" id="btnOutNext">下一扇门 →</button>
+        <div class="m-btns">
+          <button class="m-btn m-sec" id="btnFinCodex">📖 看图鉴</button>
+          <button class="m-btn m-pri" id="btnReplay">再来一轮</button>
         </div>
       </div>
     </div>
 
-    <!-- 10-Ending Codex Modal -->
-    <div class="outcome-wrap" id="codexModal">
+    <!-- 12-Entry Codex Modal -->
+    <div class="modal-bg" id="codexModal">
       <div class="card">
-        <div class="c-badge-row">
-          <span class="r-badge SSR" id="codexProgress">惊魂结局图鉴 0/10</span>
-        </div>
-        <h2 class="c-title">收集全部蛋仔反转结局</h2>
-        <p class="c-desc" style="margin-top:-6px;">故意选错也能解锁爆笑隐藏彩蛋，截屏分享给蛋搭子比拼！</p>
+        <span class="m-badge" id="codexBadge">欢乐蛋仔图鉴 0/12</span>
+        <h2 class="m-title">集齐 12 个搞笑彩蛋</h2>
+        <p class="m-desc">选对拿爆分礼花，选错也能解锁爆笑整蛊图鉴！</p>
         <div class="codex-list" id="codexList"></div>
-        <div class="c-btns">
-          <button class="c-btn c-sec" id="btnCodexRestart">重开挑战</button>
-          <button class="c-btn c-pri" id="btnCodexClose">继续闯关</button>
+        <div class="m-btns">
+          <button class="m-btn m-sec" id="btnCodexRestart">重开刷分</button>
+          <button class="m-btn m-pri" id="btnCodexClose">继续嗨玩</button>
         </div>
       </div>
     </div>
@@ -577,489 +354,268 @@
 (() => {
   'use strict';
 
-  const ASSETS = null;
-  const imgUrl = (k) => (ASSETS && ASSETS[k]) ? ASSETS[k] : `./assets/${k}.webp`;
+  const imgUrl = (k) => `./assets/${k}.webp`;
+  // Preload all 6 3D portraits upfront
+  ['hallway','yellow','hunter','pink','butler','keeper'].forEach(k => { const i = new Image(); i.src = imgUrl(k); });
 
-  // ==================== 10 Collectible Endings Codex ====================
-  const ENDINGS = [
-    { id: 'jester_flash', rarity: 'SSR', img: 'hunter', title: '强光逼退小丑魅影', desc: '一记贴脸闪光把假面小丑闪出马戏团，反杀成功！' },
-    { id: 'jester_catch', rarity: 'FAIL', img: 'hunter', title: '被请去马戏团打工', desc: '锁门没挡住穿墙魅影，你被戴上金色小丑帽啦…' },
-    { id: 'yellow_save', rarity: 'SR', img: 'yellow', title: '收留胆小蛋搭子', desc: '开门放进发抖的小黄蛋，获赠迷你手电筒补给！' },
-    { id: 'yellow_bonk', rarity: 'FAIL', img: 'yellow', title: '误伤友军·大冤种', desc: '一记强光闪晕了自己队友，他哭着把围巾扔给了你。' },
-    { id: 'pink_cake', rarity: 'SSR', img: 'pink', title: '拒绝可疑草莓蛋糕', desc: '关灯屏息骗过甜点伪装者，门外传来一阵失落嘀咕！' },
-    { id: 'pink_trap', rarity: 'FAIL', img: 'pink', title: '贪吃被奶油糊一脸', desc: '你盯着草莓蛋糕流口水，结果里面弹出小彩带整蛊器！' },
-    { id: 'butler_hide', rarity: 'SR', img: 'butler', title: '提灯管家巡夜擦肩', desc: '精准屏息零声响，薄荷幽灵管家飘过走廊没发现你。' },
-    { id: 'butler_lock', rarity: 'FAIL', img: 'butler', title: '硬刚穿墙礼貌管家', desc: '反锁对幽灵无效！他穿过木门递给你一张夜班考勤表。' },
-    { id: 'keeper_win', rarity: 'SSS', img: 'keeper', title: '午夜金钥匙终极逃生', desc: '识破黑斗篷守钥人并完美反杀小丑双连击，通关全古堡！' },
-    { id: 'timeout_boo', rarity: 'FAIL', img: 'hunter', title: '犹豫就会白给', desc: '发呆超过时间！门缝啪一下弹开，吓得手机差点飞出去。' },
+  // ==================== 12 Joyful Zero-Fear Stages ====================
+  const STAGES = [
+    { room:'1号门 · 欢笑马戏厅', img:'hunter', pill:'🎪 紫金小丑蛋', glow:'rgba(255,190,82,0.62)', clue:'紫金小丑蛋摆好 Pose 啦，快按下「炫光抓拍」帮它出片！', right:'flash', winId:'c1', winMsg:'📸 咔嚓！小丑蛋帅到原地蹦迪 +100！', funId:'f1', funMsg:'😂 小丑蛋笑着递给你一顶迷你彩帽，再试下个门！' },
+    { room:'2号门 · 暖灯杂物间', img:'yellow', pill:'💛 迷路小黄蛋', glow:'rgba(255,222,92,0.66)', clue:'小黄蛋肚子咕咕叫啦～快给它「投喂蛋糕」补充能量！', right:'gift',  winId:'c2', winMsg:'🧁 啊呜一口！小黄蛋开心地转了三圈！', funId:'f2', funMsg:'🤣 它把小围巾当抹布擦嘴，憨憨超可爱～' },
+    { room:'3号门 · 甜品陈列廊', img:'pink',   pill:'🍓 草莓粉蛋',   glow:'rgba(255,122,168,0.64)', clue:'草莓粉蛋正在玩猜猜看，快陪它「一起躲猫猫」！', right:'hide',  winId:'c3', winMsg:'🎉 耶！完美藏进蛋糕柜没被找到！', funId:'f3', funMsg:'🍰 噗！奶油泡泡轻轻粘到鼻尖上啦～' },
+    { room:'4号门 · 星星迎宾厅', img:'butler', pill:'🕯️ 薄荷管家蛋', glow:'rgba(76,232,188,0.62)', clue:'薄荷管家蛋提着小灯笼查岗，快「一起躲猫猫」比个耶！', right:'hide',  winId:'c4', winMsg:'🤫 管家笑着假装没看见，悄悄塞给你颗糖！', funId:'f4', funMsg:'😆 管家鞠躬送上一张「今日最皮蛋仔」奖状！' },
+    { room:'5号门 · 金钥宝藏房', img:'keeper', pill:'🗝️ 守钥黑蛋',   glow:'rgba(255,204,92,0.66)', clue:'黑斗篷守钥人亮出闪闪金钥匙！快「炫光抓拍」打卡！', right:'flash', winId:'c5', winMsg:'✨ 金钥匙 blingbling！幸运值直接拉满！', funId:'f5', funMsg:'😎 守钥人帅气扶了扶单片镜，给你留了个赞！' },
+    { room:'6号门 · 糖果小剧场', img:'pink',   pill:'🧁 甜心粉蛋',   glow:'rgba(255,138,180,0.66)', clue:'粉蛋端着双层草莓塔来分享，快「投喂蛋糕」互相碰杯！', right:'gift',  winId:'c6', winMsg:'🍓 甜蜜暴击！全场飘起粉色彩纸雨！', funId:'f6', funMsg:'🥳 礼花筒砰一声喷出满屏糖果纸～' },
+    { room:'7号门 · 霓虹彩带廊', img:'hunter', pill:'🎭 魔术小丑蛋', glow:'rgba(168,128,255,0.62)', clue:'魔术小丑蛋想偷偷藏扑克牌，快陪它「一起躲猫猫」！', right:'hide',  winId:'c7', winMsg:'🎩 嘿嘿！你反过来抢先变出了一朵小红花！', funId:'f7', funMsg:'😂 小丑蛋捂脸笑场，扑克牌掉了一地！' },
+    { room:'8号门 · 暖暖茶话会', img:'butler', pill:'🍵 礼貌管家蛋', glow:'rgba(88,228,200,0.62)', clue:'下午茶开场！给辛苦巡逻的管家蛋「投喂蛋糕」歇会儿吧～', right:'gift',  winId:'c8', winMsg:'☕ 管家感动得小蝴蝶结都在颤抖！', funId:'f8', funMsg:'😄 管家举起小茶杯喊你干杯！' },
+    { room:'9号门 · 侦探小阁楼', img:'yellow', pill:'🔦 侦探小黄蛋', glow:'rgba(255,214,88,0.68)', clue:'小黄蛋找到黄金线索啦！快「炫光抓拍」记下关键证据！', right:'flash', winId:'c9', winMsg:'🌟 咔嚓！大侦探小黄蛋满分破案！', funId:'f9', funMsg:'🤭 手电筒照到自己脸上，圆圆像一颗发亮卤蛋！' },
+    { room:'10号门 · 秘密派对房', img:'keeper', pill:'🎩 酷帅黑蛋',   glow:'rgba(120,188,255,0.64)', clue:'酷酷黑蛋邀请你加入舞会，快一起「一起躲猫猫」偷笑！', right:'hide',  winId:'c10', winMsg:'💃 你们悄悄溜到 C 位跳了一段魔性电摇！', funId:'f10', funMsg:'🎶 音乐响起，大家全部笑成一团！' },
+    { room:'11号门 · 甜品狂欢夜', img:'pink',   pill:'🎂 寿星粉蛋',   glow:'rgba(255,112,162,0.68)', clue:'倒数第二关！快「炫光抓拍」留住寿星蛋吹蜡烛瞬间！', right:'flash', winId:'c11', winMsg:'🎊 完美抓拍！获得「全场最佳摄影蛋」称号！', funId:'f11', funMsg:'😋 趁你不注意偷咬了一口草莓顶！' },
+    { room:'12号门 · 派对大结局', img:'yellow', pill:'👑 蛋仔大集合', glow:'rgba(255,210,64,0.82)', clue:'最后一扇欢乐门！送上「投喂蛋糕」开启全场大狂欢！', right:'gift',  winId:'c12', winMsg:'🏆 大狂欢开启！满屏金色彩纸庆祝你满分通关！', funId:'f12', funMsg:'🎉 无论怎么选，蛋搭子们都超开心陪你嗨完啦！' },
   ];
 
-  // ==================== 6 Escalating Doors ====================
-  const ROOMS = [
-    {
-      door: '第 1 扇门 · 午夜马戏厅',
-      clue: '门缝透出冰冷紫光，伴随着「咯咯」小丑铃铛声！',
-      clueColor: 'rgba(168, 92, 255, 0.62)',
-      knock: '叮铃…咚！咚！',
-      bpm: 108,
-      time: 8.5,
-      peekImg: 'hunter',
-      peekTag: '紫金面具剪影',
-      hint: '小丑魅影最怕强光！别慌着硬锁',
-      outcomes: {
-        flash:  { ok: true,  ending: 'jester_flash', title: '⚡ 完美反杀！', desc: '强光闪得紫金小丑捂住面具连退三步！你帅气保住第一道防线。' },
-        lock:   { ok: false, ending: 'jester_catch', title: '🚪 锁不住啊！', desc: '魅影顺着门缝钻了进来，直接给你扣了顶金色小丑帽。' },
-        breath: { ok: false, ending: 'jester_catch', title: '🤫 它听见你心跳了！', desc: '铃铛声就在耳边炸响——你被抓去当压轴杂技演员啦！' },
-      }
-    },
-    {
-      door: '第 2 扇门 · 暖灯杂物间',
-      clue: '外面传来小声抽泣：「别锁门…我的手电快没电了…」',
-      clueColor: 'rgba(255, 210, 92, 0.62)',
-      knock: '哒、哒…轻敲两下',
-      bpm: 92,
-      time: 8.0,
-      peekImg: 'yellow',
-      peekTag: '黄色圆蛋 + 小围巾',
-      hint: '像是吓坏的队友！屏息悄悄放过 or 看看情况',
-      outcomes: {
-        breath: { ok: true,  ending: 'yellow_save', title: '💛 是自己人！', desc: '关灯观察后确认是胆小蛋搭子，你悄悄打开门缝救下了他！' },
-        lock:   { ok: false, ending: 'yellow_bonk', title: '😂 把队友锁外面了！', desc: '门外传来悲壮的一句「原来终究是我错付了」…' },
-        flash:  { ok: false, ending: 'yellow_bonk', title: '🔦 闪瞎自己人！', desc: '小黄蛋捂着大眼睛原地转圈，差点哭给你看。' },
-      }
-    },
-    {
-      door: '第 3 扇门 · 甜品陈列廊',
-      clue: '浓郁草莓奶油香钻进门缝，有个软糯声音喊你吃蛋糕…',
-      clueColor: 'rgba(255, 118, 168, 0.60)',
-      knock: '咚咚～甜甜敲门',
-      bpm: 118,
-      time: 7.2,
-      peekImg: 'pink',
-      peekTag: '粉蛋端着草莓蛋糕',
-      hint: '半夜哪来的新鲜蛋糕？千万别发出声音！',
-      outcomes: {
-        breath: { ok: true,  ending: 'pink_cake', title: '🍰 冷静骗过伪装者！', desc: '你死死屏住呼吸关灯装没人，粉蛋端着蛋糕晃悠着走开了！' },
-        flash:  { ok: false, ending: 'pink_trap', title: '🎂 被奶油反喷一脸！', desc: '闪光灯惊动了整蛊蛋糕，草莓奶油砰一下糊满屏幕！' },
-        lock:   { ok: false, ending: 'pink_trap', title: '🎉 门把手上全是糖霜！', desc: '你刚摸到锁栓就被彩带礼花炮炸了个满头粉花～' },
-      }
-    },
-    {
-      door: '第 4 扇门 · 古钟长走廊',
-      clue: '一盏老旧黄铜提灯贴着门缝晃过，脚步居然没有落地声！',
-      clueColor: 'rgba(83, 227, 182, 0.58)',
-      knock: '沙…沙…飘过门前',
-      bpm: 132,
-      time: 6.5,
-      peekImg: 'butler',
-      peekTag: '高帽提灯幽灵管家',
-      hint: '幽灵会穿墙！用门锁挡不住，屏息才能隐身',
-      outcomes: {
-        breath: { ok: true,  ending: 'butler_hide', title: '🕯️ 屏息躲过巡夜！', desc: '薄荷色幽灵管家提着灯缓缓飘过，完全没察觉门后的你。' },
-        lock:   { ok: false, ending: 'butler_lock', title: '🔒 门锁对幽灵无效！', desc: '管家礼貌地穿过木门，给你递上一张《古堡夜班考勤表》。' },
-        flash:  { ok: false, ending: 'butler_lock', title: '💡 闪光把蜡烛吹亮了！', desc: '幽灵管家开心得转圈圈，邀请你陪他喝杯冷掉的下午茶。' },
-      }
-    },
-    {
-      door: '第 5 扇门 · 金钥密室口',
-      clue: '门锁突然剧烈震动！外头有人在暴力拧你的门把手！',
-      clueColor: 'rgba(255, 160, 62, 0.68)',
-      knock: '咔哒！砰砰砰！！',
-      bpm: 146,
-      time: 5.8,
-      peekImg: 'keeper',
-      peekTag: '黑斗篷 + 金钥匙微光',
-      hint: '硬闯来啦！快把门反锁顶住！',
-      outcomes: {
-        lock:   { ok: true,  ending: 'keeper_win', title: '🔒 死死顶住门闩！', desc: '咔嚓一声反锁成功！黑斗篷守钥人顺手把万能金钥匙滑进了门缝。' },
-        breath: { ok: false, ending: 'jester_catch', title: '😳 门被直接推开了！', desc: '你不锁门只是屏息，结果和门外大佬打了个超尴尬的照面。' },
-        flash:  { ok: false, ending: 'jester_catch', title: '⚡ 没晃住！他戴着单片镜！', desc: '反光镜片把强光弹回你自己脸上，当场眼前一片白茫茫！' },
-      }
-    },
-    {
-      door: '第 6 扇门 · 终极逃生大门',
-      clue: '最后一秒！紫金小丑追捕者狂奔贴脸扑来，心跳爆表！！',
-      clueColor: 'rgba(230, 57, 86, 0.78)',
-      knock: '轰！！就在门外！！',
-      bpm: 164,
-      time: 5.0,
-      peekImg: 'hunter',
-      peekTag: '终极追捕者 · 贴脸',
-      hint: '终极反击！用强光给它来一下狠的！',
-      outcomes: {
-        flash:  { ok: true,  ending: 'keeper_win', title: '🏆 绝杀逃出惊魂夜！', desc: '闪光灯炸裂全场，金钥匙拧开逃生门！你带着蛋搭子冲出了马戏古堡！' },
-        lock:   { ok: false, ending: 'jester_catch', title: '😭 倒在最后一步！', desc: '大门没来得及插锁，小丑笑着拍了拍你的肩膀：「再来一局？」' },
-        breath: { ok: false, ending: 'timeout_boo',  title: '💓 心跳太响被发现了！', desc: '164 BPM 的心跳震得木门都在抖，差一秒就能逃出生天！' },
-      }
-    }
-  ];
+  const CODEX_INFO = {
+    c1:  { img:'hunter', name:'马戏团顶流模特', desc:'炫光抓拍把小丑蛋拍出了海报质感！' },
+    c2:  { img:'yellow', name:'干饭冠军小黄蛋', desc:'一块蛋糕瞬间治愈所有小紧张～' },
+    c3:  { img:'pink',   name:'甜品柜隐身大师', desc:'连粉蛋的雷达都没扫到你！' },
+    c4:  { img:'butler', name:'薄荷糖小秘密',   desc:'管家偷偷往你口袋塞了颗薄荷糖。' },
+    c5:  { img:'keeper', name:'黄金钥匙幸运星', desc:'闪光打卡解锁全古堡最高欧气！' },
+    c6:  { img:'pink',   name:'草莓塔双排搭子', desc:'和粉蛋干杯的瞬间甜度爆表！' },
+    c7:  { img:'hunter', name:'反转魔术大师',   desc:'反手变花逗笑魔术小丑蛋～' },
+    c8:  { img:'butler', name:'下午茶尊享贵宾', desc:'收获管家蛋最标准的三鞠躬。' },
+    c9:  { img:'yellow', name:'发亮卤蛋大侦探', desc:'咔嚓拍到满分线索大合照！' },
+    c10: { img:'keeper', name:'暗夜电摇舞王',   desc:'悄咪咪跳进派对 C 位成为焦点！' },
+    c11: { img:'pink',   name:'最佳摄影蛋搭子', desc:'定格了全古堡最可爱的一帧！' },
+    c12: { img:'yellow', name:'12关狂欢总冠军', desc:'集结所有蛋仔伙伴开满屏礼花！' },
+  };
 
-  // ==================== Web Audio Horror-Comedy Foley ====================
-  class NightAudio {
-    constructor() { this.ctx = null; this.noise = null; this.enabled = true; this.hbTimer = null; this.bpm = 88; }
-    init() {
-      if (!this.ctx) {
-        const AC = window.AudioContext || window.webkitAudioContext;
-        if (!AC) return;
-        this.ctx = new AC();
-        const len = this.ctx.sampleRate * 1.5;
-        this.noise = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
-        const d = this.noise.getChannelData(0);
-        for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
-      }
-      if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
-    }
-    tone(t, type, f0, f1, pk, dur) {
-      const o = this.ctx.createOscillator(), g = this.ctx.createGain();
-      o.type = type; o.frequency.setValueAtTime(f0, t);
-      o.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + dur);
-      g.gain.setValueAtTime(0.001, t);
-      g.gain.linearRampToValueAtTime(pk, t + Math.min(0.008, dur * 0.2));
-      g.gain.exponentialRampToValueAtTime(0.0008, t + dur);
-      o.connect(g); g.connect(this.ctx.destination);
-      o.start(t); o.stop(t + dur + 0.02);
-    }
-    bandNoise(t, f, Q, pk, dur) {
-      const s = this.ctx.createBufferSource(); s.buffer = this.noise;
-      const bp = this.ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = f; bp.Q.value = Q;
-      const g = this.ctx.createGain();
-      g.gain.setValueAtTime(0.001, t); g.gain.linearRampToValueAtTime(pk, t + 0.005); g.gain.exponentialRampToValueAtTime(0.0008, t + dur);
-      s.connect(bp); bp.connect(g); g.connect(this.ctx.destination);
-      s.start(t, Math.random() * 0.7, dur + 0.03);
-    }
-    heartbeatOnce() {
-      if (!this.enabled || !this.ctx || this.ctx.state !== 'running') return;
-      const n = this.ctx.currentTime;
-      this.tone(n, 'sine', 64, 34, 0.20, 0.14);
-      this.tone(n + 0.16, 'sine', 52, 28, 0.13, 0.12);
-    }
-    setBpm(bpm) {
-      this.bpm = bpm;
-      if (this.hbTimer) clearInterval(this.hbTimer);
-      this.hbTimer = setInterval(() => {
-        if (playing) this.heartbeatOnce();
-      }, Math.max(360, Math.round(60000 / bpm)));
-    }
-    playKnock() {
-      if (!this.enabled) return; this.init(); if (!this.ctx) return;
-      const n = this.ctx.currentTime;
-      [0, 0.16, 0.34].forEach(dt => {
-        this.tone(n + dt, 'triangle', 145, 58, 0.28, 0.085);
-        this.bandNoise(n + dt, 420, 2.2, 0.16, 0.06);
+  // ==================== Bulletproof Mobile & WeChat Audio ====================
+  class PartyAudio {
+    constructor() {
+      this.ctx = null; this.buffers = {}; this.pool = {}; this.enabled = true; this.unlocked = false;
+      this.names = ['pop', 'fizz', 'crack1', 'soap'];
+      this.names.forEach(n => {
+        const a = new Audio(`./sounds/${n}.mp3`); a.preload = 'auto'; a.playsInline = true; this.pool[n] = a;
       });
     }
-    playLock() {
-      if (!this.enabled) return; this.init(); if (!this.ctx) return;
-      const n = this.ctx.currentTime;
-      this.tone(n, 'square', 280, 90, 0.16, 0.055);
-      this.bandNoise(n + 0.04, 1850, 3.2, 0.28, 0.07);
-      this.tone(n + 0.07, 'triangle', 520, 180, 0.18, 0.06);
+    unlock() {
+      try { if (navigator.audioSession && navigator.audioSession.type !== 'playback') navigator.audioSession.type = 'playback'; } catch (e) {}
+      if (!this.ctx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) this.ctx = new AC(); }
+      if (this.ctx) {
+        if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+        try {
+          const b = this.ctx.createBuffer(1, 1, 22050), s = this.ctx.createBufferSource();
+          s.buffer = b; s.connect(this.ctx.destination); s.start(0);
+        } catch (e) {}
+        if (!this._loaded) {
+          this._loaded = true;
+          this.names.forEach(n => fetch(`./sounds/${n}.mp3`).then(r=>r.arrayBuffer()).then(ab=>new Promise((ok,er)=>this.ctx.decodeAudioData(ab,ok,er))).then(buf=>this.buffers[n]=buf).catch(()=>{}));
+        }
+      }
+      if (!this.unlocked) {
+        this.unlocked = true;
+        try {
+          const p = this.pool.pop; p.muted = true;
+          const pr = p.play(); if (pr && pr.then) pr.then(()=>{p.pause();p.currentTime=0;p.muted=false;}).catch(()=>{p.muted=false;}); else p.muted=false;
+        } catch (e) {}
+        const t = document.getElementById('audioToast'); t.classList.add('show'); setTimeout(()=>t.classList.remove('show'), 1000);
+      }
     }
-    playBreath() {
-      if (!this.enabled) return; this.init(); if (!this.ctx) return;
-      const n = this.ctx.currentTime;
-      this.bandNoise(n, 720, 1.3, 0.18, 0.36);
-      this.tone(n, 'sine', 240, 180, 0.05, 0.28);
+    playFile(name, rate=1, vol=0.75, dur=0.5) {
+      if (!this.enabled) return; if (!this.unlocked) this.unlock();
+      const buf = this.ctx && this.buffers[name];
+      if (buf && this.ctx.state === 'running') {
+        try {
+          const s = this.ctx.createBufferSource(); s.buffer = buf; s.playbackRate.value = rate;
+          const g = this.ctx.createGain(); g.gain.setValueAtTime(vol, this.ctx.currentTime);
+          const d = Math.min(dur, buf.duration/rate);
+          g.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + d);
+          s.connect(g); g.connect(this.ctx.destination); s.start(0, 0, d); return;
+        } catch (e) {}
+      }
+      try { const a = this.pool[name].cloneNode(); a.volume = vol; a.playbackRate = rate; a.playsInline = true; a.play().catch(()=>{}); } catch (e) {}
     }
-    playFlash() {
-      if (!this.enabled) return; this.init(); if (!this.ctx) return;
-      const n = this.ctx.currentTime;
-      this.bandNoise(n, 2900, 1.1, 0.42, 0.16);
-      this.tone(n, 'triangle', 1100, 260, 0.22, 0.12);
-      this.tone(n + 0.03, 'sine', 2200, 1750, 0.06, 0.42);
+    chime(combo=1) {
+      if (!this.enabled || !this.ctx || this.ctx.state !== 'running') return;
+      const n = this.ctx.currentTime, base = 523.25 * Math.pow(1.06, Math.min(combo, 10));
+      [base, base*1.25, base*1.5].forEach((f, i) => {
+        const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+        o.type = 'triangle'; o.frequency.setValueAtTime(f, n + i*0.045);
+        g.gain.setValueAtTime(0.001, n + i*0.045); g.gain.linearRampToValueAtTime(0.14, n + i*0.045 + 0.01);
+        g.gain.exponentialRampToValueAtTime(0.001, n + i*0.045 + 0.24);
+        o.connect(g); g.connect(this.ctx.destination); o.start(n + i*0.045); o.stop(n + i*0.045 + 0.26);
+      });
     }
-    playWin() {
-      if (!this.enabled) return; this.init(); if (!this.ctx) return;
-      const n = this.ctx.currentTime;
-      [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => this.tone(n + i * 0.065, 'sine', f, f * 1.02, 0.12, 0.28));
-    }
-    playFail() {
-      if (!this.enabled) return; this.init(); if (!this.ctx) return;
-      const n = this.ctx.currentTime;
-      this.tone(n, 'sawtooth', 260, 82, 0.16, 0.32);
-      this.bandNoise(n, 920, 1.4, 0.28, 0.26);
-    }
-    playUI() {
-      if (!this.enabled) return; this.init(); if (!this.ctx) return;
-      this.tone(this.ctx.currentTime, 'sine', 540, 820, 0.06, 0.045);
-    }
+    playWin(combo) { this.playFile('pop', 1.05 + Math.min(0.35, combo*0.03), 0.85, 0.45); this.chime(combo); }
+    playFunny() { this.playFile('fizz', 0.92, 0.72, 0.42); this.playFile('soap', 1.15, 0.55, 0.35); }
+    playFinale() { this.playFile('pop', 1.2, 0.9, 0.5); this.chime(8); setTimeout(()=>this.chime(10), 180); }
   }
 
-  // ==================== State & Persistence ====================
+  const audio = new PartyAudio();
+  document.addEventListener('WeixinJSBridgeReady', () => audio.unlock(), false);
+  ['touchstart','pointerdown','click'].forEach(ev => window.addEventListener(ev, () => { if (!audio.unlocked || (audio.ctx && audio.ctx.state === 'suspended')) audio.unlock(); }, { passive: true }));
+
+  // ==================== State & Confetti FX ====================
   const phone = document.getElementById('phone');
-  const bgImg = document.getElementById('bgImg');
-  const crackGlow = document.getElementById('crackGlow');
-  const vignette = document.getElementById('vignette');
-  const dangerRim = document.getElementById('dangerRim');
-  const flashLayer = document.getElementById('flashLayer');
-  const peepFrame = document.getElementById('peepFrame');
-  const peepImg = document.getElementById('peepImg');
-  const peepTag = document.getElementById('peepTag');
-  const knockBadge = document.getElementById('knockBadge');
-  const roomDots = document.getElementById('roomDots');
-  const bpmPill = document.getElementById('bpmPill');
-  const bpmTxt = document.getElementById('bpmTxt');
-  const timerFill = document.getElementById('timerFill');
-  const timerTxt = document.getElementById('timerTxt');
-  const doorLabel = document.getElementById('doorLabel');
+  const bgImg = document.getElementById('bgImg'); bgImg.src = imgUrl('hallway');
+  const partyGlow = document.getElementById('partyGlow');
+  const charCard = document.getElementById('charCard');
+  const charImg = document.getElementById('charImg');
+  const charPill = document.getElementById('charPill');
+  const stageTxt = document.getElementById('stageTxt');
+  const comboTxt = document.getElementById('comboTxt');
+  const scoreTxt = document.getElementById('scoreTxt');
+  const progressFill = document.getElementById('progressFill');
+  const roomTitle = document.getElementById('roomTitle');
   const clueText = document.getElementById('clueText');
-  const subHint = document.getElementById('subHint');
+  const feedbackChip = document.getElementById('feedbackChip');
+  const comboFloat = document.getElementById('comboFloat');
   const codexCnt = document.getElementById('codexCnt');
+  const finishModal = document.getElementById('finishModal');
+  const codexModal = document.getElementById('codexModal');
   const btnSound = document.getElementById('btnSound');
   const btnVibe = document.getElementById('btnVibe');
-  const outcomeModal = document.getElementById('outcomeModal');
-  const codexModal = document.getElementById('codexModal');
-  const actBtns = [...document.querySelectorAll('.act-btn')];
 
-  bgImg.src = imgUrl('hallway');
-  // Preload all portraits upfront so every door reveal and codex thumbnail is instant
-  ['hallway', 'yellow', 'hunter', 'pink', 'butler', 'keeper'].forEach(k => {
-    const pre = new Image();
-    pre.src = imgUrl(k);
-  });
-  const audio = new NightAudio();
-  let vibeOn = true;
-
-  let save = { unlocked: [], bestRoom: 0, clears: 0 };
-  try {
-    const raw = JSON.parse(localStorage.getItem('eggy_night_save_v1') || 'null');
-    if (raw && Array.isArray(raw.unlocked)) save = raw;
-  } catch (e) {}
-
-  function persist() {
-    try { localStorage.setItem('eggy_night_save_v1', JSON.stringify(save)); } catch (e) {}
-    codexCnt.textContent = `${save.unlocked.length}/${ENDINGS.length}`;
-  }
-  function unlock(id) {
-    const isNew = !save.unlocked.includes(id);
-    if (isNew) { save.unlocked.push(id); persist(); }
-    return isNew;
-  }
-  function vibrate(p) { if (vibeOn && navigator.vibrate) navigator.vibrate(p); }
-
-  let roomIdx = 0;
-  let timeLeft = 8.5, timeMax = 8.5;
-  let playing = false, isFinale = false, lastActOk = false, peekTimer = null;
-
-  function renderDots() {
-    roomDots.innerHTML = ROOMS.map((_, i) => {
-      const cls = i < roomIdx ? 'done' : (i === roomIdx ? 'cur' : '');
-      return `<div class="r-dot ${cls}"></div>`;
-    }).join('');
-  }
-
-  function showKnock(txt) {
-    knockBadge.textContent = txt;
-    knockBadge.classList.add('show');
-    clearTimeout(showKnock._t);
-    showKnock._t = setTimeout(() => knockBadge.classList.remove('show'), 900);
-  }
-
-  function triggerShake() {
-    phone.classList.remove('shaking');
-    void phone.offsetWidth;
-    phone.classList.add('shaking');
-  }
-
-  function startRoom(idx) {
-    roomIdx = idx;
-    const r = ROOMS[roomIdx];
-    timeMax = timeLeft = r.time;
-    playing = true; isFinale = false;
-    phone.classList.remove('lights-out', 'flash-bang');
-    crackGlow.style.setProperty('--clue-color', r.clueColor);
-    peepFrame.style.setProperty('--clue-color', r.clueColor);
-    peepImg.src = imgUrl(r.peekImg);
-    peepTag.textContent = r.peekTag;
-    peepFrame.classList.remove('show', 'peeking');
-    doorLabel.textContent = r.door;
-    clueText.textContent = r.clue;
-    subHint.textContent = '💡 提示：' + r.hint + '（也可点门缝偷看）';
-    bpmTxt.textContent = r.bpm + ' BPM';
-    bpmPill.classList.toggle('hot', r.bpm >= 125);
-    dangerRim.classList.toggle('hot', r.bpm >= 132);
-    actBtns.forEach(b => b.disabled = false);
-    renderDots();
-    outcomeModal.classList.remove('open');
-    audio.setBpm(r.bpm);
-    showKnock(r.knock);
-    if (audio.ctx && audio.ctx.state === 'running') audio.playKnock();
-  }
-
-  function resolveAction(act) {
-    if (!playing) return;
-    audio.init();
-    playing = false;
-    actBtns.forEach(b => b.disabled = true);
-    const r = ROOMS[roomIdx];
-    let res;
-
-    if (act === 'timeout') {
-      res = { ok: false, ending: 'timeout_boo', title: '⏰ 犹豫就会白给！', desc: '你盯着门缝发呆太久，紫金小丑砰一下破门而入！' };
-      audio.playFail(); vibrate([50, 30, 80]); triggerShake();
-    } else {
-      res = r.outcomes[act];
-      if (act === 'lock') { audio.playLock(); triggerShake(); vibrate(30); }
-      if (act === 'breath') {
-        audio.playBreath(); phone.classList.add('lights-out'); vibrate(18);
-      }
-      if (act === 'flash') {
-        audio.playFlash(); phone.classList.add('flash-bang');
-        flashLayer.classList.add('pop');
-        setTimeout(() => flashLayer.classList.remove('pop'), 65);
-        setTimeout(() => phone.classList.remove('flash-bang'), 240);
-        triggerShake(); vibrate([28, 16, 44]);
-      }
-      setTimeout(() => {
-        if (res.ok) audio.playWin();
-        else audio.playFail();
-      }, 220);
-    }
-
-    peepFrame.classList.remove('peeking');
-    peepFrame.classList.add('show');
-    lastActOk = res.ok;
-    const isNew = unlock(res.ending);
-    const endObj = ENDINGS.find(e => e.id === res.ending) || ENDINGS[0];
-
-    const finishedAll = res.ok && roomIdx === ROOMS.length - 1;
-    if (finishedAll) {
-      save.clears++;
-      save.bestRoom = ROOMS.length;
-      persist();
-      isFinale = true;
-    } else if (res.ok) {
-      save.bestRoom = Math.max(save.bestRoom, roomIdx + 1);
-      persist();
-    } else {
-      isFinale = true;
-    }
-
-    setTimeout(() => {
-      document.getElementById('outBadge').textContent = res.ok
-        ? (finishedAll ? 'SSS · 全古堡逃生' : `${endObj.rarity} · 成功化解`)
-        : `${endObj.rarity} · 惊魂反转`;
-      document.getElementById('outBadge').className = 'r-badge ' + (res.ok ? (finishedAll ? 'SSS' : endObj.rarity) : 'FAIL');
-      document.getElementById('outNew').style.display = isNew ? 'inline-block' : 'none';
-      document.getElementById('outImg').src = imgUrl(endObj.img);
-      document.getElementById('outTitle').textContent = res.title;
-      document.getElementById('outDesc').textContent = res.desc;
-
-      const statRow = document.getElementById('outStats');
-      if (isFinale) {
-        statRow.style.display = 'grid';
-        const passed = finishedAll ? ROOMS.length : roomIdx;
-        document.getElementById('stRank').textContent = finishedAll ? 'SSS' : (passed >= 4 ? 'SR' : (passed >= 2 ? 'A' : 'B'));
-        document.getElementById('stBeat').textContent = finishedAll ? '99%' : `${Math.min(92, 22 + passed * 14)}%`;
-        document.getElementById('stColl').textContent = `${save.unlocked.length}/${ENDINGS.length}`;
-        document.getElementById('btnOutNext').textContent = finishedAll ? '再闯一次' : '不服重来';
-      } else {
-        statRow.style.display = 'none';
-        document.getElementById('btnOutNext').textContent = '下一扇门 →';
-      }
-      outcomeModal.classList.add('open');
-    }, 520);
-  }
-
-  function openCodex() {
-    const list = document.getElementById('codexList');
-    document.getElementById('codexProgress').textContent = `惊魂结局图鉴 ${save.unlocked.length}/${ENDINGS.length}`;
-    list.innerHTML = ENDINGS.map(e => {
-      const got = save.unlocked.includes(e.id);
-      return `
-        <div class="codex-item ${got ? 'got' : ''}">
-          <img class="${got ? '' : 'locked'}" src="${imgUrl(e.img)}" alt="${e.title}" />
-          <div class="codex-meta">
-            <div class="codex-name">${got ? `${e.rarity} · ${e.title}` : '??? · 未解锁结局'}</div>
-            <div class="codex-sub">${got ? e.desc : '试试在不同门前做出大胆选择或故意翻车～'}</div>
-          </div>
-        </div>
-      `;
-    }).join('');
-    codexModal.classList.add('open');
-  }
-
-  // ==================== Flashlight & Ambient Dust ====================
   const fxCanvas = document.getElementById('fxCanvas');
   const ctx = fxCanvas.getContext('2d');
-  let cw = 390, ch = 844, dust = [];
+  let cw = 390, ch = 844, confetti = [], vibeOn = true;
   function resizeFx() {
-    const r = phone.getBoundingClientRect();
-    cw = r.width; ch = r.height;
+    const r = phone.getBoundingClientRect(); cw = r.width; ch = r.height;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    fxCanvas.width = Math.floor(cw * dpr); fxCanvas.height = Math.floor(ch * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    dust = Array.from({ length: 28 }, () => ({
-      x: Math.random() * cw, y: Math.random() * ch,
-      r: 1 + Math.random() * 2.2, vx: (Math.random() - 0.5) * 0.25, vy: -0.18 - Math.random() * 0.35, a: 0.2 + Math.random() * 0.45
-    }));
+    fxCanvas.width = Math.floor(cw*dpr); fxCanvas.height = Math.floor(ch*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
   }
   window.addEventListener('resize', resizeFx);
 
-  phone.addEventListener('pointermove', (e) => {
-    const r = phone.getBoundingClientRect();
-    const px = ((e.clientX - r.left) / r.width) * 100;
-    const py = ((e.clientY - r.top) / r.height) * 100;
-    vignette.style.setProperty('--fx', `${px.toFixed(1)}%`);
-    vignette.style.setProperty('--fy', `${py.toFixed(1)}%`);
-  });
-
-  // Tap doorway to peek silhouette briefly!
-  document.getElementById('doorStage').addEventListener('click', () => {
-    if (!playing) return;
-    audio.init(); audio.playKnock(); vibrate(12);
-    peepFrame.classList.add('peeking');
-    clearTimeout(peekTimer);
-    peekTimer = setTimeout(() => peepFrame.classList.remove('peeking'), 1050);
-  });
-
-  // Wire buttons
-  actBtns.forEach(btn => btn.addEventListener('click', () => resolveAction(btn.dataset.act)));
-  btnSound.addEventListener('click', () => {
-    audio.enabled = !audio.enabled;
-    btnSound.textContent = audio.enabled ? '🔊' : '🔇';
-    btnSound.classList.toggle('off', !audio.enabled);
-    if (audio.enabled) audio.playUI();
-  });
-  btnVibe.addEventListener('click', () => { vibeOn = !vibeOn; btnVibe.classList.toggle('off', !vibeOn); });
-  document.getElementById('btnCodex').addEventListener('click', () => { audio.playUI(); openCodex(); });
-  document.getElementById('btnOutCodex').addEventListener('click', () => { audio.playUI(); openCodex(); });
-  document.getElementById('btnCodexClose').addEventListener('click', () => { audio.playUI(); codexModal.classList.remove('open'); });
-  document.getElementById('btnCodexRestart').addEventListener('click', () => { audio.playUI(); codexModal.classList.remove('open'); startRoom(0); });
-  document.getElementById('btnOutNext').addEventListener('click', () => {
-    audio.playUI();
-    if (lastActOk && roomIdx < ROOMS.length - 1) startRoom(roomIdx + 1);
-    else startRoom(0);
-  });
-
-  // Main Loop
-  let lastNow = performance.now();
-  function tick(now) {
-    const dt = Math.min(0.05, (now - lastNow) / 1000);
-    lastNow = now;
-
-    if (playing && !codexModal.classList.contains('open')) {
-      timeLeft = Math.max(0, timeLeft - dt);
-      timerFill.style.transform = `scaleX(${(timeLeft / timeMax).toFixed(3)})`;
-      timerTxt.textContent = `${timeLeft.toFixed(1)}s`;
-      if (timeLeft <= 2.2) dangerRim.classList.add('hot');
-      if (timeLeft <= 0) resolveAction('timeout');
+  const COLORS = ['#FFD25A','#FF5D8F','#38E4B0','#55C6FF','#FF9A3B','#FFFFFF'];
+  function burstConfetti(count = 28) {
+    for (let i = 0; i < count; i++) {
+      const a = -Math.PI*0.5 + (Math.random()-0.5)*1.8, spd = 5 + Math.random()*9;
+      confetti.push({
+        x: cw*0.5 + (Math.random()-0.5)*40, y: ch*0.44,
+        vx: Math.cos(a)*spd, vy: Math.sin(a)*spd - 2.5,
+        w: 6 + Math.random()*6, h: 4 + Math.random()*5,
+        rot: Math.random()*Math.PI*2, vrot: (Math.random()-0.5)*0.3,
+        col: COLORS[i % COLORS.length], life: 1
+      });
     }
-
+  }
+  function tick() {
     ctx.clearRect(0, 0, cw, ch);
-    for (const d of dust) {
-      d.x += d.vx; d.y += d.vy;
-      if (d.y < -6) { d.y = ch + 6; d.x = Math.random() * cw; }
-      ctx.fillStyle = `rgba(255, 224, 152, ${d.a})`;
-      ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2); ctx.fill();
+    for (let i = confetti.length - 1; i >= 0; i--) {
+      const p = confetti[i]; p.x += p.vx; p.y += p.vy; p.vy += 0.28; p.vx *= 0.985; p.rot += p.vrot; p.life -= 0.014;
+      if (p.life <= 0) { confetti.splice(i, 1); continue; }
+      ctx.save(); ctx.globalAlpha = Math.max(0, p.life); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+      ctx.fillStyle = p.col; ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h); ctx.restore();
     }
     requestAnimationFrame(tick);
   }
 
-  resizeFx();
-  persist();
-  startRoom(0);
-  requestAnimationFrame(tick);
+  let save = { unlocked: [], bestScore: 0 };
+  try { const raw = JSON.parse(localStorage.getItem('eggy_party_v2') || 'null'); if (raw && Array.isArray(raw.unlocked)) save = raw; } catch (e) {}
+  function persist() {
+    try { localStorage.setItem('eggy_party_v2', JSON.stringify(save)); } catch (e) {}
+    codexCnt.textContent = `${save.unlocked.length}/12`;
+  }
+  function vibrate(p) { if (vibeOn && navigator.vibrate) navigator.vibrate(p); }
+
+  let idx = 0, score = 0, combo = 0, maxCombo = 0, busy = false;
+  function renderStage() {
+    const s = STAGES[idx];
+    charImg.src = imgUrl(s.img);
+    charPill.textContent = s.pill;
+    partyGlow.style.setProperty('--door-glow', s.glow);
+    roomTitle.textContent = s.room;
+    clueText.textContent = s.clue;
+    stageTxt.textContent = `第 ${idx + 1} / ${STAGES.length} 关`;
+    comboTxt.textContent = `连击 x${combo}`;
+    scoreTxt.textContent = `${score} 分`;
+    progressFill.style.width = `${(idx / STAGES.length) * 100}%`;
+    document.getElementById('moodTag').textContent = combo >= 3 ? '🔥 狂热连击' : '😄 零吓人';
+  }
+  function showCombo(txt) {
+    comboFloat.textContent = txt; comboFloat.classList.add('show');
+    clearTimeout(showCombo._t); showCombo._t = setTimeout(() => comboFloat.classList.remove('show'), 780);
+  }
+  function act(kind) {
+    if (busy) return;
+    audio.unlock();
+    busy = true;
+    const s = STAGES[idx];
+    const ok = (kind === s.right);
+    if (ok) {
+      combo++; maxCombo = Math.max(maxCombo, combo);
+      const pts = 100 + combo * 50;
+      score += pts;
+      if (!save.unlocked.includes(s.winId)) { save.unlocked.push(s.winId); persist(); }
+      audio.playWin(combo); vibrate(18);
+      burstConfetti(combo >= 3 ? 44 : 26);
+      phone.classList.remove('pop-bounce'); void phone.offsetWidth; phone.classList.add('pop-bounce');
+      showCombo(combo >= 2 ? `🔥 ${combo} 连击！+${pts}` : `✨ 超棒！+${pts}`);
+      feedbackChip.className = 'feedback-chip good';
+      feedbackChip.textContent = s.winMsg;
+    } else {
+      combo = 0; score += 30;
+      audio.playFunny(); vibrate([16, 14, 16]);
+      burstConfetti(14);
+      phone.classList.remove('wobble'); void phone.offsetWidth; phone.classList.add('wobble');
+      showCombo('😄 搞笑整蛊！+30');
+      feedbackChip.className = 'feedback-chip funny';
+      feedbackChip.textContent = s.funMsg;
+    }
+    scoreTxt.textContent = `${score} 分`;
+    comboTxt.textContent = `连击 x${combo}`;
+
+    setTimeout(() => {
+      if (idx < STAGES.length - 1) {
+        idx++; busy = false; renderStage();
+      } else {
+        progressFill.style.width = '100%';
+        if (score > save.bestScore) save.bestScore = score;
+        persist();
+        audio.playFinale();
+        burstConfetti(75);
+        document.getElementById('finScore').textContent = score;
+        document.getElementById('finMaxCombo').textContent = maxCombo;
+        document.getElementById('finCodex').textContent = `${save.unlocked.length}/12`;
+        finishModal.classList.add('open');
+        busy = false;
+      }
+    }, 620);
+  }
+  function openCodex() {
+    document.getElementById('codexBadge').textContent = `欢乐蛋仔图鉴 ${save.unlocked.length}/12`;
+    document.getElementById('codexList').innerHTML = Object.entries(CODEX_INFO).map(([id, c]) => {
+      const got = save.unlocked.includes(id);
+      return `
+        <div class="codex-item ${got?'got':''}">
+          <img class="${got?'':'lock'}" src="${imgUrl(c.img)}" alt="${c.name}" />
+          <div>
+            <div class="codex-name">${got ? '✨ ' + c.name : '??? · 待收集欢乐彩蛋'}</div>
+            <div class="codex-sub">${got ? c.desc : '通关对应关卡就能永久解锁这张图鉴～'}</div>
+          </div>
+        </div>`;
+    }).join('');
+    codexModal.classList.add('open');
+  }
+  function restart() {
+    idx = 0; score = 0; combo = 0; maxCombo = 0; busy = false;
+    finishModal.classList.remove('open'); codexModal.classList.remove('open');
+    feedbackChip.className = 'feedback-chip'; feedbackChip.textContent = '👆 新一轮开玩！连击越高分数越炸～';
+    renderStage();
+  }
+
+  document.querySelectorAll('.act-btn').forEach(b => b.addEventListener('click', () => act(b.dataset.act)));
+  document.getElementById('doorStage').addEventListener('click', () => { audio.playFile('pop', 1.15, 0.7, 0.35); burstConfetti(10); phone.classList.remove('pop-bounce'); void phone.offsetWidth; phone.classList.add('pop-bounce'); });
+  btnSound.addEventListener('click', () => { audio.enabled=!audio.enabled; btnSound.textContent=audio.enabled?'🔊':'🔇'; btnSound.classList.toggle('off', !audio.enabled); if(audio.enabled){ audio.unlock(); audio.playFile('pop',1.1,0.8,0.35); } });
+  btnVibe.addEventListener('click', () => { vibeOn=!vibeOn; btnVibe.classList.toggle('off', !vibeOn); });
+  document.getElementById('btnCodex').addEventListener('click', () => { audio.playFile('pop',1.05,0.7,0.35); openCodex(); });
+  document.getElementById('btnFinCodex').addEventListener('click', () => { finishModal.classList.remove('open'); openCodex(); });
+  document.getElementById('btnCodexClose').addEventListener('click', () => codexModal.classList.remove('open'));
+  document.getElementById('btnCodexRestart').addEventListener('click', restart);
+  document.getElementById('btnReplay').addEventListener('click', restart);
+
+  resizeFx(); persist(); renderStage(); requestAnimationFrame(tick);
 })();
 </script>
 </body>
