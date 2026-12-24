@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<title>再捏一颗 · 实拍爆浆脆皮捏捏完整版</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦀</text></svg>" />
+<meta name="description" content="纯WebGL双态实拍脆皮捏捏完整版：《爆膏大闸蟹》与《草莓牛乳脆棒》全6阶段破坏流程、可甩飞断钳/断棒物理、桌面渗油/渗汁与专属ASMR拟音。" />
+<style>
+  :root {
+    --glass: rgba(255, 250, 242, 0.82);
+    --glass-hi: rgba(255, 252, 248, 0.96);
+    --ink: #321E12;
+    --ink-soft: #75533E;
+    --accent: #DD4B22;
+    --shadow-sm: 0 4px 14px rgba(42, 20, 6, 0.16);
+    --shadow-md: 0 12px 30px rgba(36, 16, 4, 0.24);
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  html, body {
+    margin: 0; padding: 0;
+    width: 100%; height: 100%;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: #1A120C;
+    color: var(--ink);
+  }
+
+  .stage {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(circle at 50% 24%, #402D20 0%, #140D09 100%);
+  }
+
+  .phone {
+    position: relative;
+    width: 100%; height: 100%;
+    max-width: 430px; max-height: 932px;
+    overflow: hidden;
+    background: #C8A176;
+    box-shadow: 0 32px 96px rgba(0, 0, 0, 0.6);
+  }
+
+  @media (min-width: 500px) {
+    .phone {
+      height: min(94vh, 860px);
+      width: min(94vw, calc(min(94vh, 860px) * 9 / 16 + 14px));
+      border-radius: 38px;
+      border: 6px solid rgba(255, 244, 232, 0.16);
+    }
+  }
+
+  canvas#glCanvas, canvas#fxCanvas {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    display: block; touch-action: none;
+  }
+  canvas#glCanvas { z-index: 1; cursor: grab; }
+  canvas#glCanvas:active { cursor: grabbing; }
+  canvas#fxCanvas { z-index: 2; pointer-events: none; }
+
+  .ui {
+    position: relative; z-index: 10;
+    width: 100%; height: 100%;
+    display: flex; flex-direction: column; justify-content: space-between;
+    pointer-events: none;
+    padding: max(12px, env(safe-area-inset-top)) 12px max(14px, env(safe-area-inset-bottom));
+  }
+
+  .top-section { display: flex; flex-direction: column; gap: 7px; }
+
+  .top-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    pointer-events: auto;
+  }
+
+  .title-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--glass); border: 1px solid rgba(255,255,255,0.64);
+    border-radius: 999px; padding: 5px 11px 5px 9px;
+    box-shadow: var(--shadow-sm); backdrop-filter: blur(12px);
+  }
+  .title-pill .name { font-size: 13.5px; font-weight: 900; color: var(--ink); }
+  .title-pill .count-tag {
+    font-size: 10px; font-weight: 800; color: var(--accent);
+    background: rgba(221, 75, 34, 0.12);
+    padding: 1.5px 6px; border-radius: 999px; font-variant-numeric: tabular-nums;
+  }
+
+  .hud-btns { display: flex; gap: 5px; }
+  .h-btn {
+    height: 32px; min-width: 32px; padding: 0 9px;
+    border-radius: 999px; border: 1px solid rgba(255,255,255,0.62);
+    background: var(--glass); color: var(--ink);
+    font-size: 11.5px; font-weight: 800;
+    display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+    cursor: pointer; box-shadow: var(--shadow-sm); backdrop-filter: blur(12px);
+    transition: transform 0.1s ease; opacity: 0.72;
+  }
+  .h-btn:active { transform: scale(0.91); }
+  .h-btn.on {
+    opacity: 1; background: var(--glass-hi);
+    border-color: rgba(221, 75, 34, 0.55);
+    box-shadow: 0 3px 12px rgba(221, 75, 34, 0.22);
+  }
+  .h-btn.solid { opacity: 1; }
+
+  /* Item Switcher Pills */
+  .item-tabs {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+    pointer-events: auto;
+  }
+  .item-tab {
+    height: 34px; border-radius: 12px;
+    border: 1.5px solid rgba(255,255,255,0.45);
+    background: rgba(34, 18, 8, 0.34);
+    color: rgba(255, 248, 238, 0.88);
+    font-size: 12px; font-weight: 800;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    cursor: pointer; backdrop-filter: blur(10px);
+    transition: all 0.16s ease;
+  }
+  .item-tab:active { transform: scale(0.95); }
+  .item-tab.active {
+    background: var(--glass-hi); color: var(--ink);
+    border-color: rgba(255,255,255,0.92);
+    box-shadow: var(--shadow-sm);
+  }
+  .item-tab .t-cnt {
+    font-size: 10px; font-weight: 800; opacity: 0.72;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* 6-Stage Timeline Strip */
+  .stage-strip {
+    display: grid; grid-template-columns: repeat(6, 1fr); gap: 3px;
+    background: rgba(34, 18, 8, 0.44);
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 999px; padding: 3px 4px;
+    backdrop-filter: blur(10px);
+  }
+  .st-step {
+    font-size: 10px; font-weight: 800;
+    color: rgba(255, 245, 232, 0.56);
+    text-align: center; padding: 3px 0; border-radius: 999px;
+    transition: all 0.2s ease; white-space: nowrap;
+  }
+  .st-step.done { color: #FFE49E; background: rgba(255, 198, 92, 0.20); }
+  .st-step.current {
+    color: #FFF;
+    background: linear-gradient(135deg, var(--accent-a, #F0733B), var(--accent-b, #D13A19));
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+  }
+
+  .progress-wrap {
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+  }
+  .meter {
+    width: 210px; height: 6px; border-radius: 999px;
+    background: rgba(34, 18, 8, 0.34);
+    border: 1px solid rgba(255,255,255,0.38); overflow: hidden;
+  }
+  .meter-fill {
+    height: 100%; width: 0%; border-radius: 999px;
+    background: linear-gradient(90deg, #FFD466 0%, var(--accent-a, #FF7724) 55%, var(--accent-b, #D92C14) 100%);
+    transition: width 0.14s ease-out;
+  }
+  .meter-fill.complete { background: linear-gradient(90deg, #5CE0A4 0%, #24A86E 100%); }
+  .meter-text {
+    font-size: 11px; font-weight: 800; color: #FFF8EE;
+    text-shadow: 0 1px 5px rgba(0,0,0,0.72);
+  }
+
+  .bottom-wrap {
+    display: flex; flex-direction: column; gap: 8px; align-items: center;
+    pointer-events: auto;
+  }
+
+  .hint-chip {
+    background: rgba(32, 18, 10, 0.78); color: #FFF6E8;
+    font-size: 11.5px; font-weight: 700;
+    padding: 5px 14px; border-radius: 999px;
+    backdrop-filter: blur(8px); box-shadow: 0 4px 14px rgba(0,0,0,0.22);
+    pointer-events: none; white-space: nowrap;
+  }
+
+  .control-bar {
+    width: 100%; display: grid; grid-template-columns: 1fr 1fr auto; gap: 6px;
+    background: rgba(255, 250, 242, 0.80);
+    border: 1px solid rgba(255,255,255,0.62);
+    padding: 5px; border-radius: 20px;
+    backdrop-filter: blur(14px); box-shadow: var(--shadow-md);
+  }
+  .mode-btn, .reset-btn {
+    height: 42px; border: none; border-radius: 14px;
+    font-size: 13px; font-weight: 900;
+    display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    cursor: pointer; transition: transform 0.1s ease, background 0.16s ease;
+  }
+  .mode-btn:active, .reset-btn:active { transform: scale(0.94); }
+  .mode-btn { background: transparent; color: var(--ink-soft); }
+  .mode-btn.active {
+    background: var(--glass-hi); color: var(--ink);
+    box-shadow: 0 4px 12px rgba(48, 24, 8, 0.16);
+  }
+  .reset-btn {
+    padding: 0 14px;
+    background: linear-gradient(135deg, var(--accent-a, #EE6638), var(--accent-b, #CE3818));
+    color: #FFF; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.24);
+  }
+
+  .gesture-pill {
+    position: absolute; top: 162px; left: 50%;
+    transform: translate(-50%, -6px); z-index: 14;
+    background: rgba(34, 18, 8, 0.84); color: #FFE49E;
+    font-size: 12px; font-weight: 800; padding: 5px 13px;
+    border-radius: 999px; backdrop-filter: blur(8px);
+    opacity: 0; transition: opacity 0.15s ease, transform 0.15s ease;
+    pointer-events: none; white-space: nowrap;
+  }
+  .gesture-pill.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* Modals */
+  .modal-bg {
+    position: absolute; inset: 0; z-index: 40;
+    background: rgba(24, 12, 6, 0.54); backdrop-filter: blur(6px);
+    display: none; align-items: center; justify-content: center; padding: 18px;
+  }
+  .modal-bg.open { display: flex; }
+  .modal-card {
+    width: 100%; max-width: 344px;
+    background: #FFFBF4; border-radius: 26px; padding: 20px 18px 16px;
+    box-shadow: 0 28px 72px rgba(0,0,0,0.40);
+    border: 1px solid rgba(255,255,255,0.88);
+    display: flex; flex-direction: column; gap: 13px;
+    animation: popIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(0.88) translateY(12px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  .m-head { text-align: center; }
+  .m-badge {
+    display: inline-block; font-size: 11px; font-weight: 800;
+    padding: 3px 11px; border-radius: 999px;
+    background: #FFE8DC; color: #C73A18; margin-bottom: 5px;
+  }
+  .m-title { margin: 0; font-size: 20px; font-weight: 900; color: var(--ink); }
+  .m-desc { margin: 4px 0 0; font-size: 12px; color: var(--ink-soft); line-height: 1.45; }
+
+  .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .s-box { background: #F4E8D8; border-radius: 14px; padding: 10px 4px; text-align: center; }
+  .s-val { font-size: 18px; font-weight: 900; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .s-lbl { font-size: 10.5px; font-weight: 700; color: var(--ink-soft); margin-top: 2px; }
+
+  .album-list { display: flex; flex-direction: column; gap: 8px; }
+  .album-row {
+    display: flex; align-items: center; gap: 10px;
+    background: #F4E8D8; border-radius: 16px; padding: 10px;
+    border: 1.5px solid transparent; cursor: pointer;
+  }
+  .album-row.done { background: #FFF; border-color: rgba(221, 75, 34, 0.28); }
+  .album-row img { width: 52px; height: 52px; object-fit: contain; }
+  .album-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .album-name { font-size: 13.5px; font-weight: 900; color: var(--ink); }
+  .album-meta { font-size: 11px; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  .album-tag {
+    font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 999px;
+    background: rgba(52, 150, 112, 0.14); color: #217A58;
+  }
+  .album-tag.lock { background: rgba(110, 76, 52, 0.12); color: var(--ink-soft); }
+
+  .m-actions { display: flex; gap: 7px; }
+  .m-btn {
+    flex: 1; height: 42px; padding: 0 8px; border: none; border-radius: 14px;
+    font-size: 12px; font-weight: 900; white-space: nowrap; cursor: pointer; transition: transform 0.1s ease;
+  }
+  .m-btn:active { transform: scale(0.95); }
+  .m-sec { background: #EFE1D0; color: var(--ink); }
+  .m-pri {
+    flex: 1.25;
+    background: linear-gradient(135deg, var(--accent-a, #F06A38), var(--accent-b, #CC3414));
+    color: #FFF; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="phone" id="phone">
+    <canvas id="glCanvas"></canvas>
+    <canvas id="fxCanvas"></canvas>
+
+    <div class="ui">
+      <div class="top-section">
+        <div class="top-row">
+          <div class="title-pill">
+            <span class="name">再捏一颗</span>
+            <span class="count-tag" id="totalDoneTag">已捏 0 个</span>
+          </div>
+          <div class="hud-btns">
+            <button class="h-btn solid" id="btnAlbum" title="图鉴战绩">📖 <span id="albumRatio">0/2</span></button>
+            <button class="h-btn on" id="btnVibe" title="震动">📳</button>
+            <button class="h-btn on" id="btnSound" title="音效">🔊</button>
+          </div>
+        </div>
+
+        <div class="item-tabs">
+          <button class="item-tab active" data-item="crab"><span>🦀 爆膏大闸蟹</span><span class="t-cnt" id="cntCrab">0</span></button>
+          <button class="item-tab" data-item="ms"><span>🍓 草莓牛乳棒</span><span class="t-cnt" id="cntMs">0</span></button>
+        </div>
+
+        <div class="stage-strip" id="stageStrip"></div>
+
+        <div class="progress-wrap">
+          <div class="meter"><div class="meter-fill" id="meterFill"></div></div>
+          <div class="meter-text" id="meterText">完好无损 0%</div>
+        </div>
+      </div>
+
+      <div class="bottom-wrap">
+        <div class="hint-chip" id="hintChip">👆 戳哪里裂哪里 · 抓住往外狠拉！</div>
+        <div class="control-bar">
+          <button class="mode-btn active" id="modeGrab">👆 揉捏拆解</button>
+          <button class="mode-btn" id="modeTear">🙌 掰开拧爆</button>
+          <button class="reset-btn" id="btnReset">🔄 换新</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="gesture-pill" id="gesturePill">咔嚓</div>
+
+    <!-- Completion Finale Modal -->
+    <div class="modal-bg" id="finishModal">
+      <div class="modal-card">
+        <div class="m-head">
+          <span class="m-badge" id="finBadge">🦀 拆蟹大师</span>
+          <h2 class="m-title" id="finTitle">彻底捏完啦！</h2>
+          <p class="m-desc" id="finDesc">从完好脆壳到满桌爆浆，完整拆完超爽～</p>
+        </div>
+        <div class="stat-grid">
+          <div class="s-box"><div class="s-val" id="finTime">0.0s</div><div class="s-lbl">本局耗时</div></div>
+          <div class="s-box"><div class="s-val" id="finHits">0</div><div class="s-lbl">揉捏/撕扯</div></div>
+          <div class="s-box"><div class="s-val" id="finBest">-</div><div class="s-lbl">最快纪录</div></div>
+        </div>
+        <div class="m-actions">
+          <button class="m-btn m-sec" id="btnPlayRemains">把玩残骸</button>
+          <button class="m-btn m-sec" id="btnSwitchNext">换下一弹 →</button>
+          <button class="m-btn m-pri" id="btnNextRound">再来一个</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Album & Stats Modal -->
+    <div class="modal-bg" id="albumModal">
+      <div class="modal-card">
+        <div class="m-head">
+          <span class="m-badge">实拍爆浆收藏图鉴</span>
+          <h2 class="m-title">我的解压战绩</h2>
+          <p class="m-desc">全部为双态像素对齐实拍素材，点击任意款式立即开捏</p>
+        </div>
+        <div class="album-list" id="albumList"></div>
+        <button class="m-btn m-pri" id="btnCloseAlbum" style="width:100%;">继续解压</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  const ASSETS = null;
+  function assetUrl(k) { return (ASSETS && ASSETS[k]) ? ASSETS[k] : `./assets_full/${k}.webp`; }
+
+  const META_ALL = (ASSETS && ASSETS._meta) ? ASSETS._meta : {
+    crab: {
+      claw_left:  { cx: 0.287, cy: 0.315, w: 0.38, h: 0.31 },
+      claw_right: { cx: 0.716, cy: 0.315, w: 0.38, h: 0.31 },
+      legs_left:  { cx: 0.212, cy: 0.617, w: 0.29, h: 0.44 },
+      legs_right: { cx: 0.787, cy: 0.617, w: 0.29, h: 0.44 },
+    },
+    ms: {
+      claw_left:  { cx: 0.222, cy: 0.498, w: 0.30, h: 0.53 },
+      claw_right: { cx: 0.782, cy: 0.499, w: 0.29, h: 0.53 },
+      crumb:      { cx: 0.499, cy: 0.669, w: 0.29, h: 0.19 },
+    }
+  };
+
+  // ==================== Complete Dual-Item Real Config ====================
+  const ITEMS = [
+    {
+      id: 'crab',
+      name: '爆膏大闸蟹',
+      emoji: '🦀',
+      subtitle: '第二弹 · 满黄爆膏双钳可拆',
+      stages: ['完好', '开裂', '爆膏', '扒壳', '拆钳', '捏完'],
+      accentA: '#F0733B', accentB: '#D13A19',
+      tex: {
+        intact: 'crab_intact', burst: 'crab_burst', full: 'crab_full_roe', wreck: 'crab_wreck',
+        roeMask: 'crab_roe_mask', peelMask: 'crab_peel_mask', detachMask: 'crab_detach_mask',
+        partLeft: 'claw_left', partRight: 'claw_right', extraParts: ['legs_left', 'legs_right'],
+      },
+      meta: META_ALL.crab,
+      snapRadius: 0.16,
+      dropColors: ['rgba(255,152,18,0.9)', 'rgba(255,204,54,0.88)', 'rgba(222,82,12,0.86)'],
+      oilTint: [0.72, 0.51, 0.28], oilAdd: [0.24, 0.11, 0.01], oilSheen: [0.98, 0.82, 0.48],
+      stiffness: 195, damping: 11.2,
+      chipRim: 'rgba(72,22,6,0.35)',
+      audioType: 'crab',
+      msgs: [
+        '完好无损 {p}% · 轻戳蟹壳听空脆咔嚓',
+        '细纹开裂 {p}% · 继续戳裂或拉住蟹钳',
+        '满黄爆膏 {p}% · 蟹黄正在涌出、木桌渗油',
+        '扒壳掀盖 {p}% · 继续捏把整块蟹壳扒光',
+        '拆钳阶段 {p}% · 戳/拉两只大蟹钳掰断它！',
+        '已彻底捏完 100% · 可甩飞断钳断腿或换下一弹'
+      ],
+      hints: [
+        '👆 轻戳裂纹 · 长按深压 · 抓住蟹钳往外狠扯！',
+        '👆 再捏两下就爆膏了！也可以切「掰开拧爆」',
+        '💥 爆膏啦！继续戳/撕左右壳开始「扒壳露黄」',
+        '🦀 蟹壳正在剥落！快去扯断左右两只大钳子',
+        '🤏 虚线环处可亲手掰断大钳！拆完就能捏烂',
+        '✨ 桌上的断钳、断腿都能直接抓起来甩飞把玩！'
+      ],
+      snapLeftTxt: '咔嘣！！徒手扯断左大钳！',
+      snapRightTxt: '咔嘣！！徒手扯断右大钳！',
+      finishBadge: '🦀 拆蟹大师',
+      finishTitle: '这只大闸蟹彻底捏完啦！',
+      finishDesc: '完好脆壳到满桌爆膏，双钳断腿全拆光，爽感满分',
+      nextBtnTxt: '草莓棒 →'
+    },
+    {
+      id: 'ms',
+      name: '草莓牛乳脆棒',
+      emoji: '🍓',
+      subtitle: '第五弹 · 三连爆浆草莓果酱',
+      stages: ['完好', '开裂', '爆浆', '扒壳', '掰棒', '捏完'],
+      accentA: '#EE4E72', accentB: '#B81B43',
+      tex: {
+        intact: 'ms_intact', burst: 'ms_burst', full: 'ms_full_roe', wreck: 'ms_wreck',
+        roeMask: 'ms_roe_mask', peelMask: 'ms_peel_mask', detachMask: 'ms_detach_mask',
+        partLeft: 'ms_stick_left', partRight: 'ms_stick_right', extraParts: ['ms_crumb_piece'],
+      },
+      meta: META_ALL.ms,
+      snapRadius: 0.17,
+      dropColors: ['rgba(204,24,62,0.90)', 'rgba(248,108,136,0.86)', 'rgba(255,244,240,0.90)'],
+      oilTint: [0.76, 0.42, 0.46], oilAdd: [0.22, 0.03, 0.06], oilSheen: [1.0, 0.78, 0.84],
+      stiffness: 180, damping: 10.2,
+      chipRim: 'rgba(130,30,52,0.32)',
+      audioType: 'ms',
+      msgs: [
+        '完好无损 {p}% · 戳破冰凉白巧脆壳听咔哒声',
+        '脆壳开裂 {p}% · 草莓果酱马上就要爆啦',
+        '爆浆流心 {p}% · 宝石红果酱正在渗出木桌！',
+        '扒壳露酱 {p}% · 继续按揉扒掉白巧克力壳',
+        '掰棒阶段 {p}% · 戳/拉左右两根草莓棒掰下来！',
+        '已彻底捏完 100% · 可甩飞断棒或换下一弹'
+      ],
+      hints: [
+        '👆 轻戳三根脆棒 · 白巧咔哒折断 + 冻干草莓脆响！',
+        '👆 继续戳/撕！红颜草莓果酱要爆出来了',
+        '🍓 爆浆啦！继续捏/撕开始「扒掉白巧脆壳」',
+        '🍫 白巧壳正在剥落！快去掰断左右两根脆棒',
+        '🤏 虚线环处把左右草莓棒掰下来，再压爆中间！',
+        '✨ 桌上的草莓脆棒能直接抓起来甩飞把玩！'
+      ],
+      snapLeftTxt: '啪咔！！掰断左边草莓脆棒！',
+      snapRightTxt: '啪咔！！掰断右边草莓脆棒！',
+      finishBadge: '🍓 甜品爆破王',
+      finishTitle: '三根草莓脆棒全拆完啦！',
+      finishDesc: '冷脆白巧+爆浆草莓酱+酥脆冻干碎，治愈拉满',
+      nextBtnTxt: '大闸蟹 →'
+    }
+  ];
+
+  // ==================== Dual-Material Bespoke ASMR Audio ====================
+  class DualFoley {
+    constructor() { this.ctx = null; this.noise = null; this.enabled = true; }
+    init() {
+      if (!this.ctx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        this.ctx = new AC();
+        const len = Math.floor(this.ctx.sampleRate * 2.5);
+        this.noise = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+        const d = this.noise.getChannelData(0);
+        for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+      }
+      if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+    }
+    bandNoise(t, f, Q, pk, dur, hp = 500) {
+      const s = this.ctx.createBufferSource(); s.buffer = this.noise;
+      const bp = this.ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.setValueAtTime(f, t); bp.Q.setValueAtTime(Q, t);
+      const h = this.ctx.createBiquadFilter(); h.type = 'highpass'; h.frequency.setValueAtTime(hp, t);
+      const g = this.ctx.createGain();
+      g.gain.setValueAtTime(0.001, t); g.gain.linearRampToValueAtTime(pk, t + 0.002); g.gain.exponentialRampToValueAtTime(0.0008, t + dur);
+      s.connect(bp); bp.connect(h); h.connect(g); g.connect(this.ctx.destination);
+      s.start(t, Math.random() * 1.6, dur + 0.03);
+    }
+    tone(t, type, f0, f1, pk, dur) {
+      const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+      o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + dur);
+      g.gain.setValueAtTime(0.001, t); g.gain.linearRampToValueAtTime(pk, t + Math.min(0.005, dur * 0.25)); g.gain.exponentialRampToValueAtTime(0.0008, t + dur);
+      o.connect(g); g.connect(this.ctx.destination); o.start(t); o.stop(t + dur + 0.02);
+    }
+    playKnock(type, p = 1) {
+      if (!this.enabled) return; this.init(); if (!this.ctx) return;
+      const n = this.ctx.currentTime;
+      if (type === 'ms') {
+        this.tone(n, 'triangle', 680 + Math.random()*90, 260, 0.18*p, 0.038);
+        this.bandNoise(n, 3400, 2.8, 0.24*p, 0.028, 1200);
+      } else {
+        this.tone(n, 'triangle', 490 + Math.random()*80, 190, 0.20*p, 0.048);
+        this.bandNoise(n, 2850, 3.2, 0.26*p, 0.032, 1100);
+      }
+    }
+    playCrack(type, p = 1) {
+      if (!this.enabled) return; this.init(); if (!this.ctx) return;
+      const n = this.ctx.currentTime;
+      if (type === 'ms') {
+        // Cold crisp white-chocolate SNAP + freeze-dried berry crunch!
+        this.tone(n, 'triangle', 760, 180, 0.22*p, 0.038);
+        this.bandNoise(n, 2000, 2.4, 0.34*p, 0.034, 700);
+        this.bandNoise(n + 0.015, 5400 + Math.random()*1200, 1.9, 0.26*p, 0.052, 2400);
+        this.bandNoise(n + 0.038, 3600, 2.2, 0.18*p, 0.042, 1400);
+      } else {
+        this.tone(n, 'triangle', 420 + Math.random()*90, 145, 0.24*p, 0.056);
+        this.bandNoise(n, 2350, 2.5, 0.36*p, 0.044, 800);
+        this.bandNoise(n + 0.013, 4300 + Math.random()*1200, 3.8, 0.28*p, 0.032, 1700);
+        this.bandNoise(n + 0.032, 1850, 2.0, 0.22*p, 0.052, 650);
+      }
+    }
+    playSnap(type) {
+      if (!this.enabled) return; this.init(); if (!this.ctx) return;
+      const n = this.ctx.currentTime;
+      if (type === 'ms') {
+        this.tone(n, 'triangle', 920, 210, 0.34, 0.055);
+        this.bandNoise(n, 2800, 2.6, 0.42, 0.05, 900);
+        this.bandNoise(n + 0.02, 5600, 1.8, 0.30, 0.06, 2200);
+      } else {
+        this.tone(n, 'triangle', 680, 125, 0.38, 0.075);
+        this.tone(n + 0.02, 'sine', 160, 480, 0.20, 0.09);
+        this.bandNoise(n, 1650, 2.2, 0.44, 0.06, 550);
+        this.bandNoise(n + 0.016, 3900, 3.5, 0.36, 0.045, 1400);
+      }
+    }
+    playTear(type) {
+      if (!this.enabled) return; this.init(); if (!this.ctx) return;
+      const n = this.ctx.currentTime;
+      const base = type === 'ms' ? 2400 : 1900;
+      for (let i = 0; i < 6; i++) this.bandNoise(n + i*0.02, base + i*380 + Math.random()*650, 2.3, 0.26 - i*0.024, 0.042, 750);
+      this.tone(n + 0.04, 'sine', type === 'ms' ? 170 : 130, type === 'ms' ? 390 : 310, 0.17, 0.14);
+    }
+    playSquish(type, k = 1) {
+      if (!this.enabled) return; this.init(); if (!this.ctx) return;
+      const n = this.ctx.currentTime;
+      const f0 = type === 'ms' ? 148 : 112;
+      this.tone(n, 'sine', f0 + Math.random()*48, f0 * 2.4, 0.17*k, 0.11);
+      this.bandNoise(n, (type === 'ms' ? 1400 : 980) + Math.random()*550, 1.5, 0.11*k, 0.09, 300);
+      if (Math.random() > 0.38) this.tone(n + 0.04, 'sine', 420 + Math.random()*260, 920, 0.08*k, 0.045);
+    }
+    playStageChime(m = 1) {
+      if (!this.enabled) return; this.init(); if (!this.ctx) return;
+      const n = this.ctx.currentTime;
+      this.tone(n, 'sine', 520*m, 520*m, 0.08, 0.12);
+      this.tone(n + 0.06, 'sine', 780*m, 780*m, 0.07, 0.18);
+    }
+    playFinish(type) {
+      if (!this.enabled) return; this.init(); if (!this.ctx) return;
+      const n = this.ctx.currentTime;
+      this.playSnap(type);
+      setTimeout(() => this.playCrack(type, 1.4), 55);
+      setTimeout(() => this.playSquish(type, 1.3), 110);
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => this.tone(n + 0.18 + i*0.07, 'sine', f, f, 0.085, 0.34));
+    }
+    playSnapback() {
+      if (!this.enabled) return; this.init(); if (!this.ctx) return;
+      this.tone(this.ctx.currentTime, 'sine', 185, 92, 0.14, 0.085);
+    }
+    playUI() {
+      if (!this.enabled) return; this.init(); if (!this.ctx) return;
+      this.tone(this.ctx.currentTime, 'sine', 540, 860, 0.06, 0.045);
+    }
+  }
+
+  // ==================== DOM & Persistent Stats ====================
+  const phone = document.getElementById('phone');
+  const glCanvas = document.getElementById('glCanvas');
+  const fxCanvas = document.getElementById('fxCanvas');
+  const fxCtx = fxCanvas.getContext('2d');
+  const stageStrip = document.getElementById('stageStrip');
+  const meterFill = document.getElementById('meterFill');
+  const meterText = document.getElementById('meterText');
+  const hintChip = document.getElementById('hintChip');
+  const gesturePill = document.getElementById('gesturePill');
+  const totalDoneTag = document.getElementById('totalDoneTag');
+  const albumRatio = document.getElementById('albumRatio');
+  const btnSound = document.getElementById('btnSound');
+  const btnVibe = document.getElementById('btnVibe');
+  const btnAlbum = document.getElementById('btnAlbum');
+  const btnReset = document.getElementById('btnReset');
+  const modeGrabBtn = document.getElementById('modeGrab');
+  const modeTearBtn = document.getElementById('modeTear');
+  const finishModal = document.getElementById('finishModal');
+  const albumModal = document.getElementById('albumModal');
+  const itemTabs = [...document.querySelectorAll('.item-tab')];
+
+  const audio = new DualFoley();
+  let vibeOn = true, mode = 'grab';
+
+  let stats = { crab: { count: 0, best: null }, ms: { count: 0, best: null } };
+  try {
+    const raw = JSON.parse(localStorage.getItem('squishy_full_stats_v1') || 'null');
+    if (raw && raw.crab && raw.ms) stats = raw;
+  } catch (e) {}
+
+  function saveStats() {
+    try { localStorage.setItem('squishy_full_stats_v1', JSON.stringify(stats)); } catch (e) {}
+    const tot = stats.crab.count + stats.ms.count;
+    const unlocked = (stats.crab.count > 0 ? 1 : 0) + (stats.ms.count > 0 ? 1 : 0);
+    totalDoneTag.textContent = `已捏 ${tot} 个`;
+    albumRatio.textContent = `${unlocked}/2`;
+    document.getElementById('cntCrab').textContent = stats.crab.count;
+    document.getElementById('cntMs').textContent = stats.ms.count;
+  }
+
+  function vibrate(p) { if (vibeOn && navigator.vibrate) navigator.vibrate(p); }
+  function showGesture(txt) {
+    gesturePill.textContent = txt;
+    gesturePill.classList.add('show');
+    clearTimeout(showGesture._t);
+    showGesture._t = setTimeout(() => gesturePill.classList.remove('show'), 950);
+  }
+
+  // ==================== WebGL Engine (40x40 Seamless Shader) ====================
+  const gl = glCanvas.getContext('webgl', { alpha: false, antialias: true, premultipliedAlpha: true });
+
+  const BG_VS = `attribute vec2 aPos; varying vec2 vUv; void main(){ vUv=aPos*0.5+0.5; gl_Position=vec4(aPos,0.0,1.0); }`;
+  const BG_FS = `
+    precision mediump float;
+    uniform sampler2D uBgTex, uOilTex;
+    uniform vec2 uScale, uShake;
+    uniform vec3 uOilTint, uOilAdd, uOilSheen;
+    varying vec2 vUv;
+    void main() {
+      vec2 screenUv = vec2(vUv.x, 1.0 - vUv.y);
+      vec2 uv = (screenUv - 0.5) * uScale + 0.5 + uShake;
+      vec3 wood = texture2D(uBgTex, clamp(uv, 0.0, 1.0)).rgb;
+      float oil = texture2D(uOilTex, clamp(screenUv, 0.0, 1.0)).r;
+      vec3 soaked = wood * uOilTint + uOilAdd;
+      vec3 col = mix(wood, soaked, clamp(oil * 0.78, 0.0, 0.74));
+      col += uOilSheen * pow(clamp(oil, 0.0, 1.0), 2.8) * 0.16;
+      gl_FragColor = vec4(col, 1.0);
+    }
+  `;
+
+  const CRAB_VS = `attribute vec2 aRestUv, aPos; varying vec2 vUv; void main(){ vUv=aRestUv; gl_Position=vec4(aPos,0.0,1.0); }`;
+  const CRAB_FS = `
+    precision highp float;
+    uniform sampler2D uIntact, uBurst, uFullRoe, uWreck, uRoeMask, uPeelMask, uDetachMask, uDamage;
+    uniform float uIsShadow, uLeftGone, uRightGone, uWreckBlend, uTime, uMash, uPressStrength;
+    uniform vec2 uPointerUv;
+    varying vec2 vUv;
+
+    float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123); }
+    float vnoise(vec2 p){
+      vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f);
+      return mix(mix(hash(i), hash(i+vec2(1,0)), f.x), mix(hash(i+vec2(0,1)), hash(i+vec2(1,1)), f.x), f.y);
+    }
+    float fbm(vec2 p){ return 0.55*vnoise(p)+0.30*vnoise(p*2.13+3.7)+0.15*vnoise(p*4.31-1.9); }
+
+    void main() {
+      vec4 intactS = texture2D(uIntact, vUv);
+      vec4 wreckS  = texture2D(uWreck, vUv);
+      vec3 dMask   = texture2D(uDetachMask, vUv).rgb;
+
+      float bodyKeep = 1.0 - max(dMask.r * uLeftGone, dMask.g * uRightGone);
+      float bodyAlpha = intactS.a * bodyKeep;
+      float alpha = mix(bodyAlpha, wreckS.a, uWreckBlend);
+      if (alpha < 0.015) discard;
+
+      if (uIsShadow > 0.5) {
+        gl_FragColor = vec4(0.14, 0.06, 0.02, alpha * mix(0.38, 0.24, uWreckBlend));
+        return;
+      }
+
+      vec4 dmg = texture2D(uDamage, vUv);
+      float reveal = dmg.r, dent = dmg.g, peel = dmg.b;
+      float roeHere = texture2D(uRoeMask, vUv).r;
+      float peelZone = texture2D(uPeelMask, vUv).r;
+
+      float exposed = max(max(roeHere*smoothstep(0.1,0.5,reveal), peelZone*smoothstep(0.15,0.65,peel)), uWreckBlend);
+      vec2 tVec = vUv - uPointerUv;
+      float tD = length(tVec) + 0.001;
+      float tPush = uPressStrength * 0.010 * exp(-tD*tD*48.0);
+      float quiver = (0.0018 + 0.0022*clamp(uMash + uWreckBlend, 0.0, 1.0)) * exposed;
+      vec2 uvOff = (tVec/tD)*tPush*exposed + vec2(sin(vUv.y*28.0+uTime*2.0), cos(vUv.x*26.0-uTime*1.7))*quiver;
+      vec2 sUv = clamp(vUv - uvOff, 0.0, 1.0);
+
+      vec3 burstRgb = texture2D(uBurst, sUv).rgb;
+      vec3 fullRgb  = texture2D(uFullRoe, sUv).rgb;
+      vec3 wreckRgb = texture2D(uWreck, sUv).rgb;
+
+      float fineN = fbm(vUv*20.0 + vec2(1.4, 2.7));
+      float th = 1.0 - smoothstep(0.02, 0.96, reveal*1.18);
+      float cBlend = smoothstep(th-0.14, th+0.08, roeHere*0.72 + fineN*0.28)*smoothstep(0.01, 0.18, reveal);
+      float cEdge = smoothstep(0.18, 0.52, roeHere)*(1.0 - smoothstep(0.52, 0.85, roeHere));
+      vec3 col = mix(intactS.rgb, burstRgb, cBlend)*(1.0 - cEdge*smoothstep(0.06,0.38,reveal)*(1.0-cBlend)*0.42);
+
+      float pSig = peel*1.28 + (fineN-0.5)*0.34;
+      float pBlend = smoothstep(0.30, 0.54, pSig)*peelZone;
+      float pRim = smoothstep(0.22, 0.32, pSig)*(1.0 - smoothstep(0.32, 0.46, pSig))*peelZone;
+      col = mix(col, fullRgb, pBlend)*(1.0 - pRim*0.34);
+
+      if (uWreckBlend > 0.001) {
+        col = mix(col, wreckRgb, smoothstep(0.0, 1.0, uWreckBlend));
+      }
+
+      float wet = clamp(exposed + uWreckBlend*0.8, 0.0, 1.0);
+      float eps = 0.012;
+      float hR = texture2D(uDamage, vUv+vec2(eps,0)).g, hL = texture2D(uDamage, vUv-vec2(eps,0)).g;
+      float hD = texture2D(uDamage, vUv+vec2(0,eps)).g, hU = texture2D(uDamage, vUv-vec2(0,eps)).g;
+      float lDent = exp(-dot(tVec,tVec)*65.0)*uPressStrength;
+      vec2 grad = vec2(hR-hL, hD-hU)*5.2 + tVec*lDent*9.5;
+      vec3 norm = normalize(vec3(-grad.x, -grad.y, 1.0));
+      vec3 lDir = normalize(vec3(-0.42, -0.50, 0.76));
+      vec3 hVec = normalize(lDir + vec3(0,0,1));
+      float spec = pow(max(dot(norm, hVec), 0.0), mix(36.0, 68.0, wet));
+      float ao = 1.0 - clamp(dent*0.25 + lDent*0.20, 0.0, 0.38);
+      col = col*ao*(0.88 + clamp(dot(norm, lDir), 0.0, 1.0)*0.20) + vec3(1.0,0.95,0.85)*spec*(0.14 + wet*0.22);
+
+      if (wet > 0.25) {
+        float g = pow(vnoise(vUv*42.0 + vec2(uTime*0.55, -uTime*0.42)), 15.0);
+        col += vec3(1.0,0.93,0.72)*g*wet*0.55;
+      }
+      gl_FragColor = vec4(col*alpha, alpha);
+    }
+  `;
+
+  function compSh(t, s){ const sh=gl.createShader(t); gl.shaderSource(sh,s); gl.compileShader(sh); if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(sh)); return sh; }
+  function mkProg(vs, fs){ const p=gl.createProgram(); gl.attachShader(p,compSh(gl.VERTEX_SHADER,vs)); gl.attachShader(p,compSh(gl.FRAGMENT_SHADER,fs)); gl.linkProgram(p); return p; }
+
+  const bgProg = mkProg(BG_VS, BG_FS);
+  const crabProg = mkProg(CRAB_VS, CRAB_FS);
+
+  const bgQuad = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, bgQuad);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
+
+  const GRID = 40, VN = (GRID+1)*(GRID+1);
+  const restUvs = new Float32Array(VN*2), livePos = new Float32Array(VN*2);
+  const ox = new Float32Array(VN), oy = new Float32Array(VN), vx = new Float32Array(VN), vy = new Float32Array(VN), px = new Float32Array(VN), py = new Float32Array(VN);
+  for (let gy=0; gy<=GRID; gy++) for (let gx=0; gx<=GRID; gx++) { const i=gy*(GRID+1)+gx; restUvs[i*2]=gx/GRID; restUvs[i*2+1]=gy/GRID; }
+  const indices = [];
+  for (let gy=0; gy<GRID; gy++) for (let gx=0; gx<GRID; gx++) { const a=gy*(GRID+1)+gx, b=a+1, c=a+(GRID+1), d=c+1; indices.push(a,b,d,a,d,c); }
+  const idxBuf = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, idxBuf); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(indices), gl.STATIC_DRAW);
+  const uvBuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, uvBuf); gl.bufferData(gl.ARRAY_BUFFER, restUvs, gl.STATIC_DRAW);
+  const posBuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, posBuf); gl.bufferData(gl.ARRAY_BUFFER, livePos, gl.DYNAMIC_DRAW);
+
+  function mkTex(){
+    const t=gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D,t);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+    return t;
+  }
+
+  const texBg = mkTex(), texOil = mkTex(), texDmg = mkTex();
+  gl.bindTexture(gl.TEXTURE_2D, texBg);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([200, 161, 118, 255]));
+  const itemTex = {}; // cached GPU textures per item key
+  const imgEls = {};  // cached HTMLImageElements per asset key
+
+  const DMG_SZ = 256, dmgCanvas = document.createElement('canvas'); dmgCanvas.width=DMG_SZ; dmgCanvas.height=DMG_SZ;
+  const dmgCtx = dmgCanvas.getContext('2d'); dmgCtx.fillStyle='#000'; dmgCtx.fillRect(0,0,DMG_SZ,DMG_SZ); let dmgDirty=true;
+  gl.bindTexture(gl.TEXTURE_2D, texDmg); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, dmgCanvas);
+
+  const OIL_SZ = 256, oilCanvas = document.createElement('canvas'); oilCanvas.width=OIL_SZ; oilCanvas.height=OIL_SZ;
+  const oilCtx = oilCanvas.getContext('2d'); oilCtx.fillStyle='#000'; oilCtx.fillRect(0,0,OIL_SZ,OIL_SZ); let oilDirty=true;
+  gl.bindTexture(gl.TEXTURE_2D, texOil); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, oilCanvas);
+
+  const bgLoc = {
+    aPos: gl.getAttribLocation(bgProg,'aPos'), uBgTex: gl.getUniformLocation(bgProg,'uBgTex'),
+    uOilTex: gl.getUniformLocation(bgProg,'uOilTex'), uScale: gl.getUniformLocation(bgProg,'uScale'),
+    uShake: gl.getUniformLocation(bgProg,'uShake'), uOilTint: gl.getUniformLocation(bgProg,'uOilTint'),
+    uOilAdd: gl.getUniformLocation(bgProg,'uOilAdd'), uOilSheen: gl.getUniformLocation(bgProg,'uOilSheen'),
+  };
+  const cLoc = {
+    aRestUv: gl.getAttribLocation(crabProg,'aRestUv'), aPos: gl.getAttribLocation(crabProg,'aPos'),
+    uIntact: gl.getUniformLocation(crabProg,'uIntact'), uBurst: gl.getUniformLocation(crabProg,'uBurst'),
+    uFullRoe: gl.getUniformLocation(crabProg,'uFullRoe'), uWreck: gl.getUniformLocation(crabProg,'uWreck'),
+    uRoeMask: gl.getUniformLocation(crabProg,'uRoeMask'), uPeelMask: gl.getUniformLocation(crabProg,'uPeelMask'),
+    uDetachMask: gl.getUniformLocation(crabProg,'uDetachMask'), uDamage: gl.getUniformLocation(crabProg,'uDamage'),
+    uIsShadow: gl.getUniformLocation(crabProg,'uIsShadow'), uLeftGone: gl.getUniformLocation(crabProg,'uLeftGone'),
+    uRightGone: gl.getUniformLocation(crabProg,'uRightGone'), uWreckBlend: gl.getUniformLocation(crabProg,'uWreckBlend'),
+    uTime: gl.getUniformLocation(crabProg,'uTime'), uMash: gl.getUniformLocation(crabProg,'uMash'),
+    uPointerUv: gl.getUniformLocation(crabProg,'uPointerUv'), uPressStrength: gl.getUniformLocation(crabProg,'uPressStrength'),
+  };
+
+  let bgW = 720, bgH = 1280;
+  function loadAssetToGL(key, cb) {
+    const im = new Image();
+    im.onload = () => {
+      imgEls[key] = im;
+      const t = mkTex();
+      gl.bindTexture(gl.TEXTURE_2D, t);
+      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im);
+      itemTex[key] = t;
+      if (cb) cb(im);
+    };
+    im.src = assetUrl(key);
+  }
+  loadAssetToGL('wood_bg', im => {
+    bgW = im.width; bgH = im.height;
+    gl.bindTexture(gl.TEXTURE_2D, texBg);
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im);
+  });
+
+  ITEMS.forEach(it => {
+    ['intact','burst','full','wreck','roeMask','peelMask','detachMask'].forEach(slot => loadAssetToGL(it.tex[slot]));
+    const keys = [it.tex.partLeft, it.tex.partRight, ...it.tex.extraParts];
+    keys.forEach(k => { const im = new Image(); im.onload = () => { imgEls[k] = im; }; im.src = assetUrl(k); });
+  });
+
+  // ==================== Active Game State ====================
+  let curItemIdx = 0;
+  let item = ITEMS[0];
+  let cw = 390, ch = 844, dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+  let progress = 0, curStage = 0;
+  let leftOff = false, rightOff = false, wrecked = false, wreckBlend = 0, squashLevel = 0;
+  let roundStartMs = 0, roundHits = 0, finishShown = false;
+  let shakeMag = 0, entryScale = 0.80, entryVel = 0;
+
+  let shards = [], oilBeads = [], settledShards = [], detachedParts = [], draggedPart = null;
+  const pointers = new Map();
+  let primaryId = null, grabU = 0.5, grabV = 0.5;
+  let curPx = 0, curPy = 0, prevPx = 0, prevPy = 0, lastTearPx = 0, lastTearPy = 0;
+  let holdTime = 0, dragTotal = 0, squishCd = 0, prevPinchDist = 0, prevPinchAng = 0;
+  let livePress = 0, ptrUvX = 0.5, ptrUvY = 0.5;
+
+  function applyTheme() {
+    document.documentElement.style.setProperty('--accent-a', item.accentA);
+    document.documentElement.style.setProperty('--accent-b', item.accentB);
+    stageStrip.innerHTML = item.stages.map((s, i) => `<div class="st-step" data-s="${i}">${s}</div>`).join('');
+    itemTabs.forEach((el, i) => el.classList.toggle('active', i === curItemIdx));
+  }
+
+  function resize() {
+    const r = phone.getBoundingClientRect();
+    cw = Math.max(280, r.width); ch = Math.max(460, r.height);
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    glCanvas.width = Math.floor(cw * dpr); glCanvas.height = Math.floor(ch * dpr);
+    fxCanvas.width = Math.floor(cw * dpr); fxCanvas.height = Math.floor(ch * dpr);
+    fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    gl.viewport(0, 0, glCanvas.width, glCanvas.height);
+  }
+  window.addEventListener('resize', resize);
+
+  function box() {
+    const size = Math.min(cw * 0.86, ch * 0.45, 358);
+    return { cx: cw * 0.5, cy: ch * 0.515, size, x0: cw * 0.5 - size / 2, y0: ch * 0.515 - size / 2 };
+  }
+  function screenToUv(sx, sy) { const b = box(); return { u: (sx - b.x0) / b.size, v: (sy - b.y0) / b.size }; }
+  function isOnItem(sx, sy) { const uv = screenToUv(sx, sy); return uv.u > 0.02 && uv.u < 0.98 && uv.v > 0.02 && uv.v < 0.98; }
+
+  function paintDamage(u, v, radUv, rA, gA, bA, ax = 1, ay = 1, ang = 0) {
+    const cx = u * DMG_SZ, cy = v * DMG_SZ, rx = radUv * DMG_SZ;
+    dmgCtx.save(); dmgCtx.globalCompositeOperation = 'lighter';
+    dmgCtx.translate(cx, cy); dmgCtx.rotate(ang); dmgCtx.scale(ax, ay);
+    const gr = dmgCtx.createRadialGradient(0, 0, rx*0.08, 0, 0, rx);
+    const r = Math.min(255, Math.round(rA*255)), g = Math.min(255, Math.round(gA*255)), b = Math.min(255, Math.round(bA*255));
+    gr.addColorStop(0, `rgb(${r},${g},${b})`); gr.addColorStop(0.55, `rgb(${r>>1},${g>>1},${b>>1})`); gr.addColorStop(1, 'rgb(0,0,0)');
+    dmgCtx.fillStyle = gr; dmgCtx.beginPath(); dmgCtx.arc(0, 0, rx, 0, Math.PI*2); dmgCtx.fill();
+    dmgCtx.restore(); dmgDirty = true;
+  }
+
+  function paintOil(sx, sy, radPx = 46, str = 0.16) {
+    const cx = (sx / cw) * OIL_SZ, cy = (sy / ch) * OIL_SZ, r = (radPx / cw) * OIL_SZ;
+    oilCtx.save(); oilCtx.globalCompositeOperation = 'lighter';
+    const g = oilCtx.createRadialGradient(cx, cy, r*0.1, cx, cy, r);
+    const v = Math.min(255, Math.round(str*255));
+    g.addColorStop(0, `rgb(${v},0,0)`); g.addColorStop(0.55, `rgb(${v>>1},0,0)`); g.addColorStop(1, 'rgb(0,0,0)');
+    oilCtx.fillStyle = g; oilCtx.beginPath(); oilCtx.ellipse(cx, cy, r*1.15, r*0.85, Math.random()*0.6, 0, Math.PI*2); oilCtx.fill();
+    oilCtx.restore(); oilDirty = true;
+  }
+
+  // ==================== Soft-Body Mesh Forces ====================
+  function pokeMesh(u, v, rad, str, pl = 0.02) {
+    for (let i=0; i<VN; i++) {
+      const dx=restUvs[i*2]-u, dy=restUvs[i*2+1]-v, d=Math.hypot(dx,dy);
+      if (d<rad && d>0.0005) { const w=Math.cos((d/rad)*Math.PI*0.5), f=str*w*w; vx[i]+=(dx/d)*f; vy[i]+=(dy/d)*f; px[i]+=(dx/d)*f*pl; py[i]+=(dy/d)*f*pl; }
+    }
+  }
+  function pullMesh(u, v, dxU, dyU, rad, pl = 0.05) {
+    const mag=Math.hypot(dxU,dyU), nx=mag>1e-4?dxU/mag:0, ny=mag>1e-4?dyU/mag:0, tx=-ny, ty=nx;
+    for (let i=0; i<VN; i++) {
+      const rx=restUvs[i*2]-u, ry=restUvs[i*2+1]-v, d=Math.hypot(rx,ry);
+      if (d<rad) { const w=Math.cos((d/rad)*Math.PI*0.5), w2=w*w, lat=rx*tx+ry*ty; vx[i]+=dxU*w2*36-tx*lat*mag*w2*4.5; vy[i]+=dyU*w2*36-ty*lat*mag*w2*4.5; px[i]+=dxU*w2*pl; py[i]+=dyU*w2*pl; }
+    }
+  }
+  function splitMesh(ang, amt, pl = 0.05) {
+    const ax=Math.cos(ang), ay=Math.sin(ang), tx=-ay, ty=ax;
+    for (let i=0; i<VN; i++) {
+      const rx=restUvs[i*2]-0.5, ry=restUvs[i*2+1]-0.5, pr=rx*ax+ry*ay, lt=rx*tx+ry*ty;
+      const pull=(pr>=0?1:-1)*Math.min(1,Math.abs(pr)*2.2)*amt, sq=-lt*amt*0.45;
+      vx[i]+=ax*pull+tx*sq; vy[i]+=ay*pull+ty*sq; px[i]+=(ax*pull+tx*sq)*pl; py[i]+=(ay*pull+ty*sq)*pl;
+    }
+  }
+  function twistMesh(rad, pl = 0.06) {
+    for (let i=0; i<VN; i++) {
+      const rx=restUvs[i*2]-0.5, ry=restUvs[i*2+1]-0.5, w=Math.max(0,1-Math.hypot(rx,ry)*1.15), a=rad*w;
+      const nx=rx*Math.cos(a)-ry*Math.sin(a), ny=rx*Math.sin(a)+ry*Math.cos(a);
+      vx[i]+=(nx-rx)*14; vy[i]+=(ny-ry)*14; px[i]+=(nx-rx)*pl; py[i]+=(ny-ry)*pl;
+    }
+  }
+
+  // ==================== Detached Parts & Shards ====================
+  function spawnPart(key, metaObj, throwVx, throwVy, spin) {
+    const im = imgEls[key]; if (!im || !metaObj) return;
+    const b = box(), sx = b.x0 + metaObj.cx * b.size, sy = b.y0 + metaObj.cy * b.size;
+    detachedParts.push({
+      img: im, w: metaObj.w * b.size, h: metaObj.h * b.size,
+      x: sx, y: sy, vx: throwVx, vy: throwVy, rot: 0, vrot: spin, dragging: false
+    });
+    spawnBeads(sx, sy, 10, 1.3);
+    spawnSlivers(metaObj.cx, metaObj.cy, sx, sy, 4, 1.25);
+    paintOil(sx, sy + 18, b.size * 0.16, 0.22);
+  }
+
+  function detachSide(side) {
+    const m = item.meta;
+    const b = box();
+    if (side === 'left' && !leftOff) {
+      leftOff = true;
+      audio.playSnap(item.audioType); vibrate([35,14,52]); shakeMag = 12;
+      spawnPart(item.tex.partLeft, m.claw_left, item.id === 'crab' ? -5.4 - Math.random()*1.6 : -3.4 - Math.random()*1.0, item.id === 'crab' ? -5.5 : -6.2, item.id === 'crab' ? -0.11 : -0.04);
+      showGesture(item.snapLeftTxt);
+      advanceProgress(11, m.claw_left.cx, m.claw_left.cy, b.x0 + m.claw_left.cx*b.size, b.y0 + m.claw_left.cy*b.size, true);
+      return true;
+    }
+    if (side === 'right' && !rightOff) {
+      rightOff = true;
+      audio.playSnap(item.audioType); vibrate([35,14,52]); shakeMag = 12;
+      spawnPart(item.tex.partRight, m.claw_right, item.id === 'crab' ? 5.4 + Math.random()*1.6 : 3.4 + Math.random()*1.0, item.id === 'crab' ? -5.5 : -6.2, item.id === 'crab' ? 0.11 : 0.04);
+      showGesture(item.snapRightTxt);
+      advanceProgress(11, m.claw_right.cx, m.claw_right.cy, b.x0 + m.claw_right.cx*b.size, b.y0 + m.claw_right.cy*b.size, true);
+      return true;
+    }
+    return false;
+  }
+
+  function spawnSlivers(u, v, sx, sy, count = 2, outForce = 1) {
+    const intactEl = imgEls[item.tex.intact]; if (!intactEl) return;
+    const b = box();
+    for (let k=0; k<count; k++) {
+      if (shards.length >= 14) shards.shift();
+      const rPx = 6 + Math.random()*8, sz = Math.ceil(rPx*3.0);
+      const mini = document.createElement('canvas'); mini.width=sz; mini.height=sz;
+      const mc = mini.getContext('2d');
+      mc.save(); mc.translate(sz/2, sz/2); mc.beginPath();
+      const str = 1.35 + Math.random()*0.65, n = 3 + Math.floor(Math.random()*2);
+      for (let s=0; s<n; s++) {
+        const a=(Math.PI*2*s)/n+(Math.random()-0.5)*0.75, rr=rPx*(0.55+Math.random()*0.65);
+        s===0 ? mc.moveTo(Math.cos(a)*rr*str, Math.sin(a)*rr*0.85) : mc.lineTo(Math.cos(a)*rr*str, Math.sin(a)*rr*0.85);
+      }
+      mc.closePath(); mc.clip();
+      const dw = b.size*0.85;
+      mc.drawImage(intactEl, -u*dw, -v*dw, dw, dw);
+      mc.strokeStyle = item.chipRim; mc.lineWidth = 0.8; mc.stroke(); mc.restore();
+      const outA = Math.atan2(sy-b.cy, sx-b.cx) + (Math.random()-0.5)*1.4, spd = (2.8+Math.random()*4.2)*outForce;
+      shards.push({
+        canvas: mini, size: sz*0.72, x: sx, y: sy, vx: Math.cos(outA)*spd, vy: Math.sin(outA)*spd - 3.0*outForce,
+        rot: Math.random()*Math.PI*2, vrot: (Math.random()-0.5)*0.36, flip: Math.random()*Math.PI, vflip: 0.16+Math.random()*0.22,
+        groundY: b.cy + b.size*(0.40 + (Math.random()-0.15)*0.22), bounced: false
+      });
+    }
+  }
+
+  function spawnBeads(sx, sy, count = 4, sc = 1) {
+    for (let i=0; i<count; i++) {
+      const a = Math.random()*Math.PI*2, spd = (1.6+Math.random()*4.2)*sc;
+      oilBeads.push({ x: sx+(Math.random()-0.5)*14, y: sy+(Math.random()-0.5)*12, vx: Math.cos(a)*spd, vy: Math.sin(a)*spd - 2.3*sc, r: 1.8+Math.random()*3.4, col: item.dropColors[i%item.dropColors.length], life: 1 });
+    }
+  }
+
+  // ==================== 6-Stage Progression Engine ====================
+  function stageFromP(p) {
+    if (wrecked || p >= 99.5) return 5;
+    if (p >= 76) return 4;
+    if (p >= 58) return 3;
+    if (p >= 38) return 2;
+    if (p >= 18) return 1;
+    return 0;
+  }
+
+  function triggerFinale() {
+    if (wrecked) return;
+    wrecked = true; progress = 100;
+    const b = box();
+    if (!leftOff) detachSide('left');
+    if (!rightOff) detachSide('right');
+    if (item.id === 'crab') {
+      spawnPart('legs_left',  item.meta.legs_left,  -5.6, 2.2, -0.09);
+      spawnPart('legs_right', item.meta.legs_right,  5.6, 2.2,  0.09);
+    } else {
+      spawnPart('ms_crumb_piece', item.meta.crumb, (Math.random()-0.5)*3.4, 5.4, 0.14);
+    }
+    paintOil(b.cx, b.cy + 14, b.size * 0.44, 0.34);
+    paintOil(b.cx - 46, b.cy + 36, b.size * 0.28, 0.22);
+    paintOil(b.cx + 48, b.cy + 32, b.size * 0.26, 0.22);
+    spawnSlivers(0.5, 0.5, b.cx, b.cy, 10, 1.5);
+    spawnBeads(b.cx, b.cy, 22, 1.5);
+    audio.playFinish(item.audioType);
+    vibrate([40,20,40,20,80]); shakeMag = 18;
+    showGesture('🎉 彻底捏完！！满桌爆浆盛宴！');
+
+    const secs = Math.max(1.2, (performance.now() - roundStartMs) / 1000);
+    const st = stats[item.id];
+    st.count++;
+    if (st.best === null || secs < st.best) st.best = secs;
+    saveStats();
+    updateUI();
+
+    setTimeout(() => {
+      if (wrecked && !finishShown) {
+        finishShown = true;
+        document.getElementById('finBadge').textContent = item.finishBadge;
+        document.getElementById('finTitle').textContent = item.finishTitle;
+        document.getElementById('finDesc').textContent = item.finishDesc;
+        document.getElementById('finTime').textContent = secs.toFixed(1) + 's';
+        document.getElementById('finHits').textContent = roundHits;
+        document.getElementById('finBest').textContent = st.best.toFixed(1) + 's';
+        document.getElementById('btnSwitchNext').textContent = item.nextBtnTxt;
+        finishModal.classList.add('open');
+      }
+    }, 1250);
+  }
+
+  function advanceProgress(amt, u, v, sx, sy, silent = false) {
+    if (wrecked) { paintOil(sx, sy, 36, 0.08); return; }
+    const prev = curStage;
+    progress = Math.min(100, progress + amt);
+    const b = box();
+
+    if (progress <= 58) {
+      paintDamage(u, v, 0.19, 0.38, 0.55, 0.0);
+    } else if (progress <= 80) {
+      paintDamage(0.5, 0.5, 0.55, 0.90, 0.25, 0.0);
+      paintDamage(u, v, 0.25, 0.4, 0.45, 0.44);
+      squashLevel = Math.min(0.20, squashLevel + amt * 0.004);
+      paintOil(b.cx + (sx - b.cx)*0.4, b.cy + 20, b.size * 0.22, 0.14);
+    } else {
+      paintDamage(u, v, 0.28, 0.5, 0.45, 0.55);
+      squashLevel = Math.min(0.24, squashLevel + amt * 0.005);
+      paintOil(sx, sy + 12, b.size * 0.24, 0.16);
+    }
+
+    const next = stageFromP(progress);
+    if (next > prev && !silent) {
+      curStage = next;
+      if (next === 2) {
+        audio.playStageChime(1.0);
+        paintDamage(0.5, 0.5, 0.55, 0.95, 0.35, 0.0);
+        paintOil(b.cx, b.cy + 24, b.size * 0.26, 0.20);
+        showGesture(`💥 ${item.stages[2]}啦！继续捏开始「扒壳」`);
+      } else if (next === 3) {
+        audio.playStageChime(1.12);
+        showGesture(`✨ 外壳正在剥落！`);
+      } else if (next === 4) {
+        audio.playStageChime(1.25);
+        paintDamage(0.5, 0.50, 0.46, 0.8, 0.3, 0.92);
+        showGesture(item.id === 'crab' ? '🤏 戳或拉左右大钳，扯断它们！' : '🤏 戳或拉左右脆棒，掰下来！');
+      }
+    }
+
+    if (progress >= 84 && !leftOff && !rightOff) detachSide('left');
+    else if (progress >= 92 && !rightOff) detachSide('right');
+    if (progress >= 100) triggerFinale();
+    updateUI();
+  }
+
+  function updateUI() {
+    curStage = stageFromP(progress);
+    [...stageStrip.children].forEach((el, i) => {
+      el.classList.toggle('done', i < curStage || wrecked);
+      el.classList.toggle('current', i === curStage && !wrecked);
+    });
+    const pct = Math.min(100, Math.round(progress));
+    meterFill.style.width = pct + '%';
+    meterFill.classList.toggle('complete', wrecked);
+    meterText.textContent = item.msgs[curStage].replace('{p}', pct);
+    hintChip.textContent = item.hints[curStage];
+  }
+
+  function resetRound() {
+    progress = 0; curStage = 0;
+    leftOff = false; rightOff = false; wrecked = false; wreckBlend = 0; squashLevel = 0; finishShown = false;
+    roundHits = 0; roundStartMs = performance.now();
+    shards = []; oilBeads = []; settledShards = []; detachedParts = []; draggedPart = null;
+    for (let i=0; i<VN; i++) ox[i]=oy[i]=vx[i]=vy[i]=px[i]=py[i]=0;
+    dmgCtx.fillStyle='#000'; dmgCtx.fillRect(0,0,DMG_SZ,DMG_SZ); dmgDirty=true;
+    oilCtx.fillStyle='#000'; oilCtx.fillRect(0,0,OIL_SZ,OIL_SZ); oilDirty=true;
+    finishModal.classList.remove('open');
+    entryScale = 0.78; entryVel = 0.28; shakeMag = 0;
+    applyTheme(); updateUI();
+  }
+
+  function switchItem(idx) {
+    curItemIdx = (idx + ITEMS.length) % ITEMS.length;
+    item = ITEMS[curItemIdx];
+    resetRound();
+    showGesture(`${item.emoji} 已切换：${item.name}`);
+  }
+
+  function openAlbum() {
+    const list = document.getElementById('albumList');
+    list.innerHTML = '';
+    ITEMS.forEach((it, i) => {
+      const st = stats[it.id];
+      const done = st.count > 0;
+      const row = document.createElement('div');
+      row.className = 'album-row' + (done ? ' done' : '');
+      const thumb = assetUrl(done ? it.tex.burst : it.tex.intact);
+      row.innerHTML = `
+        <img src="${thumb}" alt="${it.name}" />
+        <div class="album-info">
+          <div class="album-name">${it.emoji} ${it.name}</div>
+          <div class="album-meta">${it.subtitle}</div>
+          <div class="album-meta">已拆 ${st.count} 次 · 最快 ${st.best !== null ? st.best.toFixed(1)+'s' : '未通关'}</div>
+        </div>
+        <span class="album-tag ${done ? '' : 'lock'}">${done ? '已通关' : '待拆完'}</span>
+      `;
+      row.addEventListener('click', () => { albumModal.classList.remove('open'); audio.playUI(); switchItem(i); });
+      list.appendChild(row);
+    });
+    albumModal.classList.add('open');
+  }
+
+  // ==================== Multi-Touch & Detached Limb Input ====================
+  function getPt(e){ const r=glCanvas.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+  function hitPart(sx, sy){
+    for (let i=detachedParts.length-1; i>=0; i--) {
+      const p=detachedParts[i];
+      if (Math.hypot(sx-p.x, sy-p.y) < Math.max(p.w, p.h)*0.54) return p;
+    }
+    return null;
+  }
+
+  glCanvas.addEventListener('pointerdown', (e) => {
+    glCanvas.setPointerCapture(e.pointerId);
+    audio.init();
+    const p = getPt(e);
+    pointers.set(e.pointerId, p);
+    if (!roundStartMs) roundStartMs = performance.now();
+
+    const dp = hitPart(p.x, p.y);
+    if (dp) {
+      draggedPart = dp; dp.dragging = true; dp.vx = 0; dp.vy = 0;
+      prevPx = p.x; prevPy = p.y;
+      audio.playKnock(item.audioType, 0.9); vibrate(10); showGesture('🤏 甩飞它～');
+      return;
+    }
+    if (pointers.size === 2) {
+      const [a, b] = [...pointers.values()];
+      prevPinchDist = Math.hypot(b.x-a.x, b.y-a.y); prevPinchAng = Math.atan2(b.y-a.y, b.x-a.x);
+      showGesture('🙌 双指掰开 / 拧转！'); return;
+    }
+
+    primaryId = e.pointerId;
+    curPx = prevPx = lastTearPx = p.x; curPy = prevPy = lastTearPy = p.y;
+    holdTime = 0; dragTotal = 0;
+    if (!isOnItem(p.x, p.y)) return;
+    roundHits++;
+    const uv = screenToUv(p.x, p.y);
+    grabU = ptrUvX = uv.u; grabV = ptrUvY = uv.v; livePress = 1.0;
+
+    if (curStage >= 2 && !wrecked) {
+      if (!leftOff && Math.hypot(uv.u - item.meta.claw_left.cx, uv.v - item.meta.claw_left.cy) < item.snapRadius) { detachSide('left'); return; }
+      if (!rightOff && Math.hypot(uv.u - item.meta.claw_right.cx, uv.v - item.meta.claw_right.cy) < item.snapRadius) { detachSide('right'); return; }
+    }
+
+    pokeMesh(uv.u, uv.v, 0.32, 0.30, 0.02);
+    if (wrecked) {
+      audio.playSquish(item.audioType, 1.1); vibrate(14);
+      spawnBeads(p.x, p.y, 7, 1.05); paintOil(p.x, p.y, 38, 0.10);
+      showGesture(item.id === 'crab' ? '滋滋～满桌黄金蟹膏' : '滋滋～满桌爆浆草莓酱');
+      return;
+    }
+
+    if (mode === 'grab') {
+      if (curStage < 2) { audio.playKnock(item.audioType, 1.0); audio.playCrack(item.audioType, 0.8 + progress/120); }
+      else if (curStage < 4) { audio.playCrack(item.audioType, 0.9); audio.playSquish(item.audioType, 0.95); }
+      else { audio.playSquish(item.audioType, 1.15); }
+      vibrate(18); shakeMag = 4.2 + curStage*0.8;
+      spawnSlivers(uv.u, uv.v, p.x, p.y, 2, 1.0);
+      spawnBeads(p.x, p.y, 3 + curStage, 0.9 + curStage*0.08);
+      advanceProgress(7.5, uv.u, uv.v, p.x, p.y);
+      showGesture(curStage < 2 ? '咔嚓！' : (curStage < 4 ? '滋滋爆浆！' : '快拆完啦！'));
+    } else {
+      audio.playKnock(item.audioType, 0.9); vibrate(12);
+    }
+  });
+
+  glCanvas.addEventListener('pointermove', (e) => {
+    if (!pointers.has(e.pointerId)) return;
+    const p = getPt(e); pointers.set(e.pointerId, p);
+    if (draggedPart) {
+      const dx = p.x - prevPx, dy = p.y - prevPy;
+      draggedPart.x = p.x; draggedPart.y = p.y;
+      draggedPart.vx = dx*0.85; draggedPart.vy = dy*0.85; draggedPart.vrot = dx*0.008;
+      prevPx = p.x; prevPy = p.y; return;
+    }
+    if (pointers.size === 2) {
+      const [a, b] = [...pointers.values()];
+      const dist = Math.hypot(b.x-a.x, b.y-a.y), ang = Math.atan2(b.y-a.y, b.x-a.x);
+      const dD = dist - prevPinchDist, dA = ang - prevPinchAng;
+      prevPinchDist = dist; prevPinchAng = ang;
+      if (Math.abs(dD) > 1.5) {
+        splitMesh(ang, dD*0.018, 0.14);
+        if (Math.abs(dD) > 5 && squishCd <= 0) {
+          squishCd = 0.14; roundHits++;
+          const mx=(a.x+b.x)*0.5, my=(a.y+b.y)*0.5, muv=screenToUv(mx,my);
+          audio.playTear(item.audioType); vibrate(18);
+          spawnSlivers(muv.u, muv.v, mx, my, 3, 1.2); spawnBeads(mx, my, 6, 1.15);
+          advanceProgress(11, muv.u, muv.v, mx, my);
+          showGesture(dD > 0 ? '🙌 双指狠掰！' : '🙌 双指挤爆！');
+        }
+      }
+      if (Math.abs(dA) > 0.03 && Math.abs(dA) < 0.8) twistMesh(dA*1.4, 0.14);
+      return;
+    }
+    if (e.pointerId !== primaryId) return;
+    const dx = p.x - prevPx, dy = p.y - prevPy;
+    dragTotal += Math.hypot(dx, dy); curPx = prevPx = p.x; curPy = prevPy = p.y;
+    const uv = screenToUv(p.x, p.y); ptrUvX = uv.u; ptrUvY = uv.v; const b = box();
+
+    if (mode === 'grab') {
+      pullMesh(grabU, grabV, dx/b.size, dy/b.size, 0.34, 0.05);
+      if (curStage >= 2 && !wrecked && dragTotal > 32) {
+        if (!leftOff && Math.hypot(grabU - item.meta.claw_left.cx, grabV - item.meta.claw_left.cy) < item.snapRadius+0.04) { detachSide('left'); return; }
+        if (!rightOff && Math.hypot(grabU - item.meta.claw_right.cx, grabV - item.meta.claw_right.cy) < item.snapRadius+0.04) { detachSide('right'); return; }
+      }
+      if (dragTotal > 28 && Math.hypot(p.x-lastTearPx, p.y-lastTearPy) > 26 && squishCd <= 0) {
+        squishCd = 0.13; lastTearPx = p.x; lastTearPy = p.y; roundHits++;
+        audio.playTear(item.audioType); vibrate(16); shakeMag = 5.5;
+        spawnSlivers(uv.u, uv.v, p.x, p.y, 2, 1.1); spawnBeads(p.x, p.y, 5, 1.0);
+        advanceProgress(8.5, (grabU+uv.u)*0.5, (grabV+uv.v)*0.5, p.x, p.y);
+        showGesture('🤏 嘶啦撕扯！');
+      }
+    } else {
+      const rP = Math.hypot(p.x-dx-b.cx, p.y-dy-b.cy), rN = Math.hypot(p.x-b.cx, p.y-b.cy);
+      let dA = Math.atan2(p.y-b.cy, p.x-b.cx) - Math.atan2(p.y-dy-b.cy, p.x-dx-b.cx);
+      if (dA > Math.PI) dA -= Math.PI*2; if (dA < -Math.PI) dA += Math.PI*2;
+      const dR = rN - rP;
+      if (Math.abs(dR) > 1.2) splitMesh(Math.atan2(p.y-b.cy, p.x-b.cx), dR*0.015, 0.12);
+      if (Math.abs(dA) > 0.012) twistMesh(dA*1.15, 0.14);
+      if (Math.hypot(p.x-lastTearPx, p.y-lastTearPy) > 26 && squishCd <= 0) {
+        squishCd = 0.14; lastTearPx = p.x; lastTearPy = p.y; roundHits++;
+        audio.playTear(item.audioType); vibrate(16); shakeMag = 6.2;
+        spawnSlivers(uv.u, uv.v, p.x, p.y, 2, 1.15); spawnBeads(p.x, p.y, 6, 1.05);
+        advanceProgress(10, 0.5+(uv.u-0.5)*0.45, 0.5+(uv.v-0.5)*0.45, p.x, p.y);
+        showGesture(Math.abs(dA)*rN > Math.abs(dR)*1.3 ? '🌀 拧转爆裂！' : '🙌 掰开爆浆！');
+      }
+    }
+  });
+
+  function endPtr(e) {
+    pointers.delete(e.pointerId);
+    if (draggedPart) { draggedPart.dragging = false; draggedPart = null; return; }
+    if (e.pointerId === primaryId) { if (dragTotal > 30) audio.playSnapback(); primaryId = null; holdTime = 0; livePress = 0; }
+  }
+  glCanvas.addEventListener('pointerup', endPtr);
+  glCanvas.addEventListener('pointercancel', endPtr);
+
+  // ==================== Controls Wiring ====================
+  itemTabs.forEach((btn, i) => btn.addEventListener('click', () => { audio.playUI(); switchItem(i); }));
+  modeGrabBtn.addEventListener('click', () => { audio.playUI(); mode='grab'; modeGrabBtn.classList.add('active'); modeTearBtn.classList.remove('active'); });
+  modeTearBtn.addEventListener('click', () => { audio.playUI(); mode='tear'; modeTearBtn.classList.add('active'); modeGrabBtn.classList.remove('active'); });
+  btnSound.addEventListener('click', () => { audio.enabled=!audio.enabled; btnSound.textContent=audio.enabled?'🔊':'🔇'; btnSound.classList.toggle('on', audio.enabled); if(audio.enabled) audio.playUI(); });
+  btnVibe.addEventListener('click', () => { vibeOn=!vibeOn; btnVibe.classList.toggle('on', vibeOn); });
+  btnAlbum.addEventListener('click', () => { audio.playUI(); openAlbum(); });
+  document.getElementById('btnCloseAlbum').addEventListener('click', () => albumModal.classList.remove('open'));
+  albumModal.addEventListener('click', (e) => { if (e.target === albumModal) albumModal.classList.remove('open'); });
+  btnReset.addEventListener('click', () => { audio.playUI(); resetRound(); });
+  document.getElementById('btnPlayRemains').addEventListener('click', () => { finishModal.classList.remove('open'); audio.playUI(); });
+  document.getElementById('btnSwitchNext').addEventListener('click', () => { audio.playUI(); finishModal.classList.remove('open'); switchItem(curItemIdx + 1); });
+  document.getElementById('btnNextRound').addEventListener('click', () => { audio.playUI(); resetRound(); });
+
+  // ==================== 60FPS Render Loop ====================
+  let lastT = performance.now(), dentTimer = 0;
+  function tick(now) {
+    const dt = Math.min(0.04, (now - lastT) / 1000);
+    lastT = now;
+    if (squishCd > 0) squishCd -= dt;
+    dentTimer += dt;
+    if (dentTimer > 0.14) {
+      dentTimer = 0;
+      dmgCtx.save(); dmgCtx.globalCompositeOperation='multiply'; dmgCtx.fillStyle='rgb(255,244,255)'; dmgCtx.fillRect(0,0,DMG_SZ,DMG_SZ); dmgCtx.restore(); dmgDirty=true;
+    }
+
+    if (primaryId !== null && pointers.size === 1 && mode === 'grab' && !wrecked && isOnItem(curPx, curPy)) {
+      holdTime += dt;
+      const uv = screenToUv(curPx, curPy);
+      pokeMesh(uv.u, uv.v, 0.28, 0.18*dt*10, 0.015);
+      paintDamage(uv.u, uv.v, 0.14, 0.0, 0.18*dt*5, 0.0);
+      if (holdTime > 0.25) {
+        holdTime = 0.06; roundHits++;
+        audio.playCrack(item.audioType, 1.0); vibrate(16); shakeMag = 5.0;
+        spawnSlivers(uv.u, uv.v, curPx, curPy, 2, 1.0); spawnBeads(curPx, curPy, 4, 0.9);
+        advanceProgress(7, uv.u, uv.v, curPx, curPy);
+      }
+    }
+
+    if (wrecked && wreckBlend < 1) wreckBlend = Math.min(1, wreckBlend + dt * 2.8);
+    entryVel += ((1 - entryScale) * 220 - entryVel * 13) * dt;
+    entryScale += entryVel * dt;
+
+    const K = Math.max(92, item.stiffness - progress * 0.85), D = Math.max(6.8, item.damping - progress * 0.03), C = 46;
+    const pRelax = Math.pow(0.28, dt), cols = GRID + 1;
+    for (let gy=0; gy<=GRID; gy++) for (let gx=0; gx<=GRID; gx++) {
+      const i = gy*cols + gx;
+      let fx = -ox[i]*K, fy = -oy[i]*K;
+      if (gx>0)    { const n=i-1;    fx+=(ox[n]-ox[i])*C; fy+=(oy[n]-oy[i])*C; }
+      if (gx<GRID) { const n=i+1;    fx+=(ox[n]-ox[i])*C; fy+=(oy[n]-oy[i])*C; }
+      if (gy>0)    { const n=i-cols; fx+=(ox[n]-ox[i])*C; fy+=(oy[n]-oy[i])*C; }
+      if (gy<GRID) { const n=i+cols; fx+=(ox[n]-ox[i])*C; fy+=(oy[n]-oy[i])*C; }
+      vx[i]+=(fx-vx[i]*D)*dt; vy[i]+=(fy-vy[i]*D)*dt;
+      ox[i]=Math.max(-0.36,Math.min(0.36,ox[i]+vx[i]*dt)); oy[i]=Math.max(-0.36,Math.min(0.36,oy[i]+vy[i]*dt));
+      px[i]=Math.max(-0.065,Math.min(0.065,px[i]*pRelax)); py[i]=Math.max(-0.065,Math.min(0.065,py[i]*pRelax));
+    }
+
+    shakeMag *= Math.pow(0.0005, dt); if (shakeMag < 0.08) shakeMag = 0;
+    const sx = (Math.random()-0.5)*shakeMag*1.4, sy = (Math.random()-0.5)*shakeMag*1.4;
+
+    if (dmgDirty) { gl.bindTexture(gl.TEXTURE_2D, texDmg); gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,gl.RGBA,gl.UNSIGNED_BYTE,dmgCanvas); dmgDirty=false; }
+    if (oilDirty) { gl.bindTexture(gl.TEXTURE_2D, texOil); gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,gl.RGBA,gl.UNSIGNED_BYTE,oilCanvas); oilDirty=false; }
+
+    gl.clearColor(0.76,0.61,0.44,1.0); gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.disable(gl.BLEND);
+    gl.useProgram(bgProg);
+    gl.bindBuffer(gl.ARRAY_BUFFER, bgQuad);
+    gl.enableVertexAttribArray(bgLoc.aPos); gl.vertexAttribPointer(bgLoc.aPos,2,gl.FLOAT,false,0,0);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, texBg); gl.uniform1i(bgLoc.uBgTex, 0);
+    gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, texOil); gl.uniform1i(bgLoc.uOilTex, 1);
+    const cA = cw/ch, bA = bgW/bgH;
+    gl.uniform2f(bgLoc.uScale, cA<bA?cA/bA:1, cA>bA?bA/cA:1);
+    gl.uniform2f(bgLoc.uShake, sx/cw*0.4, sy/ch*0.4);
+    gl.uniform3fv(bgLoc.uOilTint, item.oilTint);
+    gl.uniform3fv(bgLoc.uOilAdd, item.oilAdd);
+    gl.uniform3fv(bgLoc.uOilSheen, item.oilSheen);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+
+    // Draw main item only if all its textures are loaded
+    const tSet = item.tex;
+    if (itemTex[tSet.intact] && itemTex[tSet.burst] && itemTex[tSet.full] && itemTex[tSet.wreck] && itemTex[tSet.roeMask] && itemTex[tSet.peelMask] && itemTex[tSet.detachMask]) {
+      const b = box(), dSz = b.size * entryScale;
+      const x0 = b.cx - dSz*0.5 + sx, y0 = b.cy - dSz*0.5 + sy;
+      const flatX = 1.0 + squashLevel*0.65, flatY = 1.0 - squashLevel*0.25;
+
+      function writeVerts(offX, offY, sc) {
+        const mCx=b.cx+sx+offX, mCy=b.cy+sy+offY;
+        for (let i=0; i<VN; i++) {
+          const wx=x0+(restUvs[i*2]+ox[i]+px[i])*dSz, wy=y0+(restUvs[i*2+1]+oy[i]+py[i])*dSz;
+          livePos[i*2]=((mCx+(wx-(b.cx+sx))*sc*flatX)/cw)*2-1;
+          livePos[i*2+1]=1-((mCy+(wy-(b.cy+sy))*sc*flatY)/ch)*2;
+        }
+        gl.bindBuffer(gl.ARRAY_BUFFER, posBuf); gl.bufferSubData(gl.ARRAY_BUFFER, 0, livePos);
+      }
+
+      gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+      gl.useProgram(crabProg);
+      gl.bindBuffer(gl.ARRAY_BUFFER, uvBuf); gl.enableVertexAttribArray(cLoc.aRestUv); gl.vertexAttribPointer(cLoc.aRestUv,2,gl.FLOAT,false,0,0);
+      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, itemTex[tSet.intact]);     gl.uniform1i(cLoc.uIntact, 0);
+      gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, itemTex[tSet.burst]);      gl.uniform1i(cLoc.uBurst, 1);
+      gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, itemTex[tSet.full]);       gl.uniform1i(cLoc.uFullRoe, 2);
+      gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, itemTex[tSet.wreck]);      gl.uniform1i(cLoc.uWreck, 3);
+      gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D, itemTex[tSet.roeMask]);    gl.uniform1i(cLoc.uRoeMask, 4);
+      gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, itemTex[tSet.peelMask]);   gl.uniform1i(cLoc.uPeelMask, 5);
+      gl.activeTexture(gl.TEXTURE6); gl.bindTexture(gl.TEXTURE_2D, itemTex[tSet.detachMask]); gl.uniform1i(cLoc.uDetachMask, 6);
+      gl.activeTexture(gl.TEXTURE7); gl.bindTexture(gl.TEXTURE_2D, texDmg);                   gl.uniform1i(cLoc.uDamage, 7);
+
+      gl.uniform1f(cLoc.uLeftGone, leftOff ? 1.0 : 0.0);
+      gl.uniform1f(cLoc.uRightGone, rightOff ? 1.0 : 0.0);
+      gl.uniform1f(cLoc.uWreckBlend, wreckBlend);
+      gl.uniform1f(cLoc.uTime, now * 0.001);
+      gl.uniform1f(cLoc.uMash, Math.max(0, (progress - 58)/42));
+      gl.uniform2f(cLoc.uPointerUv, ptrUvX, ptrUvY);
+      gl.uniform1f(cLoc.uPressStrength, livePress * (primaryId !== null ? 1.0 : 0.0));
+
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, idxBuf);
+      writeVerts(10, 14, 1.02); gl.enableVertexAttribArray(cLoc.aPos); gl.vertexAttribPointer(cLoc.aPos,2,gl.FLOAT,false,0,0);
+      gl.uniform1f(cLoc.uIsShadow, 1.0); gl.drawElements(gl.TRIANGLES, indices.length, gl.UNSIGNED_SHORT, 0);
+      writeVerts(0, 0, 1.0); gl.vertexAttribPointer(cLoc.aPos,2,gl.FLOAT,false,0,0);
+      gl.uniform1f(cLoc.uIsShadow, 0.0); gl.drawElements(gl.TRIANGLES, indices.length, gl.UNSIGNED_SHORT, 0);
+    }
+
+    // ---- FX Overlay ----
+    fxCtx.clearRect(0, 0, cw, ch);
+    const b = box();
+
+    if (curStage >= 2 && !wrecked) {
+      const pulse = 0.55 + Math.sin(now * 0.007) * 0.45;
+      const drawRing = (rx, ry) => {
+        fxCtx.save();
+        fxCtx.lineWidth = 4.6; fxCtx.setLineDash([6, 5]);
+        fxCtx.strokeStyle = `rgba(34, 14, 8, ${0.28 + pulse*0.22})`;
+        fxCtx.beginPath(); fxCtx.arc(rx, ry, 24+pulse*5, 0, Math.PI*2); fxCtx.stroke();
+        fxCtx.lineWidth = 2.6;
+        fxCtx.strokeStyle = item.id === 'ms' ? `rgba(238, 62, 102, ${0.72 + pulse*0.28})` : `rgba(255, 224, 118, ${0.62 + pulse*0.36})`;
+        fxCtx.beginPath(); fxCtx.arc(rx, ry, 24+pulse*5, 0, Math.PI*2); fxCtx.stroke();
+        fxCtx.restore();
+      };
+      if (!leftOff)  drawRing(b.x0 + item.meta.claw_left.cx*b.size,  b.y0 + item.meta.claw_left.cy*b.size);
+      if (!rightOff) drawRing(b.x0 + item.meta.claw_right.cx*b.size, b.y0 + item.meta.claw_right.cy*b.size);
+    }
+
+    for (const sc of settledShards) {
+      fxCtx.save(); fxCtx.translate(sc.x, sc.y); fxCtx.rotate(sc.rot);
+      fxCtx.shadowColor='rgba(28,12,4,0.34)'; fxCtx.shadowBlur=4; fxCtx.shadowOffsetY=2;
+      fxCtx.drawImage(sc.canvas, -sc.size/2, -sc.size/2, sc.size, sc.size); fxCtx.restore();
+    }
+
+    for (const dp of detachedParts) {
+      if (!dp.dragging) {
+        dp.x += dp.vx; dp.y += dp.vy; dp.vx *= 0.90; dp.vy *= 0.90; dp.rot += dp.vrot; dp.vrot *= 0.90;
+        const pX = Math.max(dp.w * 0.42, dp.h * 0.34), pT = 176, pB = 126;
+        if (dp.x < pX) { dp.x=pX; dp.vx=Math.abs(dp.vx)*0.5; }
+        if (dp.x > cw-pX) { dp.x=cw-pX; dp.vx=-Math.abs(dp.vx)*0.5; }
+        if (dp.y < pT) { dp.y=pT; dp.vy=Math.abs(dp.vy)*0.5; }
+        if (dp.y > ch-pB) { dp.y=ch-pB; dp.vy=-Math.abs(dp.vy)*0.5; }
+      }
+      fxCtx.save(); fxCtx.translate(dp.x, dp.y); fxCtx.rotate(dp.rot);
+      fxCtx.shadowColor='rgba(28,12,4,0.42)'; fxCtx.shadowBlur=dp.dragging?16:9;
+      fxCtx.shadowOffsetX=dp.dragging?8:5; fxCtx.shadowOffsetY=dp.dragging?14:7;
+      fxCtx.drawImage(dp.img, -dp.w/2, -dp.h/2, dp.w, dp.h); fxCtx.restore();
+    }
+
+    for (let i=shards.length-1; i>=0; i--) {
+      const s=shards[i]; s.x+=s.vx; s.y+=s.vy; s.vy+=0.44; s.vx*=0.984; s.rot+=s.vrot; s.flip+=s.vflip;
+      if (s.y>=s.groundY && s.vy>0) {
+        if (!s.bounced) { s.y=s.groundY; s.vy=-s.vy*0.34; s.vx*=0.52; s.bounced=true; }
+        else { if(settledShards.length>=26) settledShards.shift(); settledShards.push({canvas:s.canvas,size:s.size,x:s.x,y:s.groundY,rot:s.rot}); shards.splice(i,1); continue; }
+      }
+      fxCtx.save(); fxCtx.translate(s.x,s.y); fxCtx.rotate(s.rot); fxCtx.scale(1,Math.max(0.28,Math.abs(Math.cos(s.flip))));
+      fxCtx.shadowColor='rgba(28,12,4,0.36)'; fxCtx.shadowBlur=6; fxCtx.shadowOffsetY=3;
+      fxCtx.drawImage(s.canvas,-s.size/2,-s.size/2,s.size,s.size); fxCtx.restore();
+    }
+
+    for (let i=oilBeads.length-1; i>=0; i--) {
+      const d=oilBeads[i]; d.x+=d.vx; d.y+=d.vy; d.vy+=0.32; d.life-=dt*1.45;
+      if (d.life<=0) { oilBeads.splice(i,1); continue; }
+      fxCtx.save(); fxCtx.globalAlpha=Math.max(0,d.life);
+      fxCtx.fillStyle=d.col; fxCtx.beginPath(); fxCtx.arc(d.x,d.y,d.r*(0.5+0.5*d.life),0,Math.PI*2); fxCtx.fill();
+      fxCtx.fillStyle='rgba(255,255,255,0.68)'; fxCtx.beginPath(); fxCtx.arc(d.x-d.r*0.25,d.y-d.r*0.25,d.r*0.28,0,Math.PI*2); fxCtx.fill();
+      fxCtx.restore();
+    }
+
+    if (primaryId === null && livePress > 0) livePress = Math.max(0, livePress - dt * 5.0);
+    requestAnimationFrame(tick);
+  }
+
+  resize();
+  saveStats();
+  applyTheme();
+  roundStartMs = performance.now();
+  updateUI();
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

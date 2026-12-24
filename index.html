@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>抖音小站试玩合集</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; padding: 28px 18px;
+    background: radial-gradient(circle at 50% 10%, #1c2f3a 0%, #091116 100%);
+    color: #fff7ea;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+  }
+  h1 { margin: 0; font-size: 24px; font-weight: 900; letter-spacing: 0.5px; }
+  .sub { margin: -10px 0 6px; font-size: 13px; color: rgba(255,245,228,0.68); text-align: center; }
+  .grid { width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 14px; }
+  a.card {
+    text-decoration: none; color: inherit;
+    display: flex; align-items: center; gap: 14px;
+    background: rgba(255,248,236,0.08);
+    border: 1.5px solid rgba(246,197,107,0.34);
+    border-radius: 20px; padding: 14px;
+    backdrop-filter: blur(10px);
+    transition: transform 0.12s ease, background 0.15s ease;
+  }
+  a.card:active { transform: scale(0.97); }
+  a.card:hover { background: rgba(255,248,236,0.13); }
+  .thumb { width: 68px; height: 68px; border-radius: 15px; object-fit: cover; flex-shrink: 0; }
+  .info { flex: 1; min-width: 0; }
+  .badge {
+    display: inline-block; font-size: 10px; font-weight: 900;
+    padding: 2px 7px; border-radius: 999px; margin-bottom: 4px;
+    background: linear-gradient(135deg, #ffe08e, #f3a83b); color: #1b1005;
+  }
+  .badge.pink { background: linear-gradient(135deg, #ff9ab2, #e83d66); color: #fff; }
+  .name { font-size: 16px; font-weight: 900; }
+  .desc { font-size: 12px; color: rgba(255,244,224,0.72); margin-top: 3px; line-height: 1.4; }
+  .go { font-size: 20px; color: #f6c56b; font-weight: 900; }
+</style>
+</head>
+<body>
+  <h1>🎮 抖音小站试玩合集</h1>
+  <p class="sub">手机竖屏直接点开即玩 · 零下载零外链</p>
+  <div class="grid">
+    <a class="card" href="./eggy-night/">
+      <img class="thumb" src="./eggy-night/assets/hunter.webp" alt="惊魂夜" />
+      <div class="info">
+        <span class="badge">赛道一 · 互动影游</span>
+        <div class="name">惊魂夜：关灯别回头</div>
+        <div class="desc">6 间惊魂密室、动态心跳与手电光影、10 种反转结局图鉴</div>
+      </div>
+      <span class="go">›</span>
+    </a>
+    <a class="card" href="./crispy-squishy/">
+      <img class="thumb" src="./crispy-squishy/assets_full/crab_intact.webp" alt="再捏一颗" />
+      <div class="info">
+        <span class="badge pink">WebGL · 实拍解压</span>
+        <div class="name">再捏一颗 · 爆浆完整版</div>
+        <div class="desc">爆膏大闸蟹 + 草莓牛乳脆棒，全 6 阶段破坏流程与图鉴</div>
+      </div>
+      <span class="go">›</span>
+    </a>
+  </div>
+</body>
+</html>
